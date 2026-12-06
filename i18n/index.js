@@ -65,7 +65,7 @@ Object.assign(window.I18N, {
     "Recerca d’usuaris",
     "Investigación de usuarios"
   ],
-  "Microinteractions": [
+  "Micro-interactions": [
     "Microinteraccions",
     "Microinteracciones"
   ],
