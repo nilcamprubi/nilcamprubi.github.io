@@ -34,8 +34,8 @@ Object.assign(window.I18N, {
     "Soy un diseñador UI/UX para quien la intencionalidad lo es todo: detrás de cada decisión de diseño tiene que haber un razonamiento profundo. Elaborar y cuidar cada detalle es lo que más disfruto."
   ],
   "Human-centered design is what I truly believe in, I am committed to creating intuitive experiences that genuinely solve user needs.": [
-    "Crec de veritat en el disseny centrat en les persones, i em comprometo a crear experiències intuïtives que resolguin de debò les necessitats dels usuaris.",
-    "Creo de verdad en el diseño centrado en las personas, y me comprometo a crear experiencias intuitivas que resuelvan de verdad las necesidades de los usuarios."
+    "Crec de veritat en el Human-Centered Design (disseny centrat en les persones), i em comprometo a crear experiències intuïtives que resolguin de debò les necessitats dels usuaris.",
+    "Creo de verdad en el Human-Centered Design (diseño centrado en las personas), y me comprometo a crear experiencias intuitivas que resuelvan de verdad las necesidades de los usuarios."
   ],
   "I have a tech background (Software Engineering) and that allows me to anticipate tech needs and work with them hand-in-hand.": [
     "Tinc formació tècnica (Enginyeria del Software), i això em permet anticipar les necessitats tècniques i treballar-hi colze a colze.",
@@ -54,20 +54,20 @@ Object.assign(window.I18N, {
     "Habilidades"
   ],
   "Human-Centered Design": [
-    "Disseny centrat en les persones",
-    "Diseño centrado en las personas"
+    "Human-Centered Design (disseny centrat en les persones)",
+    "Human-Centered Design (diseño centrado en las personas)"
   ],
   "Product Design": [
-    "Disseny de producte",
-    "Diseño de producto"
+    "Product Design (disseny de producte)",
+    "Product Design (diseño de producto)"
   ],
   "User Research": [
-    "Recerca d’usuaris",
-    "Investigación de usuarios"
+    "User Research (recerca d’usuaris)",
+    "User Research (investigación de usuarios)"
   ],
   "Micro-interactions": [
-    "Microinteraccions",
-    "Microinteracciones"
+    "Micro-interactions (microinteraccions)",
+    "Micro-interactions (microinteracciones)"
   ],
   "Tools": [
     "Eines",

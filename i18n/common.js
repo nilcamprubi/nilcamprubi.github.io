@@ -38,8 +38,8 @@ Object.assign(window.I18N, {
     "Mi rol"
   ],
   "Product Designer": [
-    "Dissenyador de producte",
-    "Diseñador de producto"
+    "Product Designer (dissenyador de producte)",
+    "Product Designer (diseñador de producto)"
   ],
   "Platform": [
     "Plataforma",

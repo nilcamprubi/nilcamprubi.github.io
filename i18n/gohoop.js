@@ -42,8 +42,8 @@ Object.assign(window.I18N, {
     "Pantalla de sesión de GoHoop con la vista de cámara y los controles de la sesión visibles"
   ],
   "GoHoop always-on display showing 24 of 50 shots made and the time": [
-    "Pantalla sempre activa de GoHoop amb 24 de 50 tirs encertats i l’hora",
-    "Pantalla siempre activa de GoHoop con 24 de 50 tiros anotados y la hora"
+    "Always-on display de GoHoop amb 24 de 50 tirs encertats i l’hora",
+    "Always-on display de GoHoop con 24 de 50 tiros anotados y la hora"
   ],
   "Summary screen with a completed ring": [
     "Pantalla Resum amb un anell completat",
@@ -106,16 +106,16 @@ Object.assign(window.I18N, {
     "¿QUÉ ES GOHOOP?"
   ],
   "My role in this project is of a Product Designer, taking care of all the design aspects of it, from the UI/UX of the iOS app, to the Brand Identity.": [
-    "En aquest projecte el meu rol és el de dissenyador de producte, i m’encarrego de tots els aspectes de disseny, des de la UI/UX de l’app d’iOS fins a la identitat de marca.",
-    "En este proyecto mi rol es el de diseñador de producto, y me encargo de todos los aspectos de diseño, desde la UI/UX de la app de iOS hasta la identidad de marca."
+    "En aquest projecte el meu rol és el de Product Designer (dissenyador de producte), i m’encarrego de tots els aspectes de disseny, des de la UI/UX de l’app d’iOS fins a la Brand Identity (identitat de marca).",
+    "En este proyecto mi rol es el de Product Designer (diseñador de producto), y me encargo de todos los aspectos de diseño, desde la UI/UX de la app de iOS hasta la Brand Identity (identidad de marca)."
   ],
   "The app is still in development and being iterated on. The team aim is to publish on App Store before the end of the year & apply for Apple Entrepreneurship Institute.": [
     "L’app encara està en desenvolupament i en iteració. L’objectiu de l’equip és publicar-la a l’App Store abans de final d’any i presentar-nos a l’Apple Entrepreneurship Institute.",
     "La app sigue en desarrollo y en iteración. El objetivo del equipo es publicarla en la App Store antes de final de año y presentarnos al Apple Entrepreneurship Institute."
   ],
   "1 Product Manager, 1 Product Designer (myself), 4 developers": [
-    "1 Product Manager, 1 dissenyador de producte (jo), 4 desenvolupadors",
-    "1 Product Manager, 1 diseñador de producto (yo), 4 desarrolladores"
+    "1 Product Manager, 1 Product Designer (jo), 4 desenvolupadors",
+    "1 Product Manager, 1 Product Designer (yo), 4 desarrolladores"
   ],
   "still in development and being iterated on.": [
     "encara en desenvolupament i en iteració.",
@@ -130,8 +130,8 @@ Object.assign(window.I18N, {
     "Esta app la han hecho jugadores de baloncesto de verdad: 3 miembros de nuestro equipo juegan con regularidad desde hace tiempo. Eso significa que somos usuarios reales de la app, que nos hemos encontrado con el problema de no tener ninguna forma de contar los tiros mientras jugamos, de seguir nuestro progreso y de entrenar con constancia."
   ],
   "Additionally, we made desk research, interviews and surveys to players from different countries, different teams and different competing environments. What we learnt from all these, was the following:": [
-    "A més, vam fer recerca documental, entrevistes i enquestes a jugadors de diferents països, equips i nivells de competició. El que vam aprendre de tot això va ser el següent:",
-    "Además, hicimos investigación documental, entrevistas y encuestas a jugadores de distintos países, equipos y niveles de competición. Lo que aprendimos de todo ello fue lo siguiente:"
+    "A més, vam fer desk research (recerca documental), entrevistes i enquestes a jugadors de diferents països, equips i nivells de competició. El que vam aprendre de tot això va ser el següent:",
+    "Además, hicimos desk research (investigación documental), entrevistas y encuestas a jugadores de distintos países, equipos y niveles de competición. Lo que aprendimos de todo ello fue lo siguiente:"
   ],
   "Shooting is the most valued skill.": [
     "El tir és l’habilitat més valorada.",
@@ -230,8 +230,8 @@ Object.assign(window.I18N, {
     "Ilustración de la pista"
   ],
   "A top view illustration of a basketball court sits behind the Shooting Ring, aiming to create a habit cue for the user. The user opens the app, they see a basketball court, and consequently they think of playing.": [
-    "Darrere el Shooting Ring hi ha una il·lustració d’una pista de bàsquet vista des de dalt, que vol crear un senyal d’hàbit per a l’usuari. L’usuari obre l’app, veu una pista de bàsquet i, en conseqüència, pensa a jugar.",
-    "Detrás del Shooting Ring hay una ilustración de una pista de baloncesto vista desde arriba, que busca crear una señal de hábito para el usuario. El usuario abre la app, ve una pista de baloncesto y, en consecuencia, piensa en jugar."
+    "Darrere el Shooting Ring hi ha una il·lustració d’una pista de bàsquet vista des de dalt, que vol crear un habit cue (senyal d’hàbit) per a l’usuari. L’usuari obre l’app, veu una pista de bàsquet i, en conseqüència, pensa a jugar.",
+    "Detrás del Shooting Ring hay una ilustración de una pista de baloncesto vista desde arriba, que busca crear un habit cue (señal de hábito) para el usuario. El usuario abre la app, ve una pista de baloncesto y, en consecuencia, piensa en jugar."
   ],
   "What goes behind the ring? How does the app become a cue to practice?": [
     "Què hi va darrere l’anell? Com es converteix l’app en un senyal per entrenar?",
@@ -242,12 +242,12 @@ Object.assign(window.I18N, {
     "Nuestra ilustración de la pista vista desde arriba, imágenes de pistas reales o patrones isométricos de pistas."
   ],
   "Talking about Habit Loops with my UX mentor Wais, I applied the habit loop cue to the court: opening the app makes users think of a basketball court, and consequently seeing a court makes them think of our app. The goal is to form the habit and connection of the app and a basketball court.": [
-    "Parlant dels Habit Loops amb el meu mentor d’UX, en Wais, vaig aplicar el senyal del bucle d’hàbit a la pista: obrir l’app fa que els usuaris pensin en una pista de bàsquet i, en conseqüència, veure una pista els fa pensar en la nostra app. L’objectiu és crear l’hàbit i la connexió entre l’app i una pista de bàsquet.",
-    "Hablando de los Habit Loops con mi mentor de UX, Wais, apliqué la señal del bucle de hábito a la pista: abrir la app hace que los usuarios piensen en una pista de baloncesto y, en consecuencia, ver una pista les hace pensar en nuestra app. El objetivo es crear el hábito y la conexión entre la app y una pista de baloncesto."
+    "Parlant dels Habit Loops (bucles d’hàbit) amb el meu mentor d’UX, en Wais, vaig aplicar el cue del habit loop a la pista: obrir l’app fa que els usuaris pensin en una pista de bàsquet i, en conseqüència, veure una pista els fa pensar en la nostra app. L’objectiu és crear l’hàbit i la connexió entre l’app i una pista de bàsquet.",
+    "Hablando de los Habit Loops (bucles de hábito) con mi mentor de UX, Wais, apliqué el cue del habit loop a la pista: abrir la app hace que los usuarios piensen en una pista de baloncesto y, en consecuencia, ver una pista les hace pensar en nuestra app. El objetivo es crear el hábito y la conexión entre la app y una pista de baloncesto."
   ],
   "The top view illustration is the one we already use in the stats screens and session setup, so it is the most consistent with our design system and brand.": [
-    "La il·lustració vista des de dalt és la que ja fem servir a les pantalles d’estadístiques i a la configuració de la sessió, així que és la més coherent amb el nostre sistema de disseny i la nostra marca.",
-    "La ilustración vista desde arriba es la que ya usamos en las pantallas de estadísticas y en la configuración de la sesión, así que es la más coherente con nuestro sistema de diseño y nuestra marca."
+    "La il·lustració vista des de dalt és la que ja fem servir a les pantalles d’estadístiques i a la configuració de la sessió, així que és la més coherent amb el nostre design system (sistema de disseny) i la nostra marca.",
+    "La ilustración vista desde arriba es la que ya usamos en las pantallas de estadísticas y en la configuración de la sesión, así que es la más coherente con nuestro design system (sistema de diseño) y nuestra marca."
   ],
   "Actual court images and isometric patterns were also courts, but they broke the consistency with our illustrations.": [
     "Les imatges de pistes reals i els patrons isomètrics també eren pistes, però trencaven la coherència amb les nostres il·lustracions.",
@@ -262,20 +262,20 @@ Object.assign(window.I18N, {
     "La misma pista, con otro color, detrás del anillo como señal para ir a jugar."
   ],
   "Always-on display": [
-    "Pantalla sempre activa",
-    "Pantalla siempre activa"
+    "Always-on display (pantalla sempre activa)",
+    "Always-on display (pantalla siempre activa)"
   ],
   "During a session, GoHoop switches to an always-on display, inspired by the Always-On display on phones, that shows only what the player needs while preserving battery.": [
-    "Durant una sessió, GoHoop passa a una pantalla sempre activa, inspirada en la pantalla Always-On dels mòbils, que mostra només el que el jugador necessita i estalvia bateria.",
-    "Durante una sesión, GoHoop pasa a una pantalla siempre activa, inspirada en la pantalla Always-On de los móviles, que muestra solo lo que el jugador necesita y ahorra batería."
+    "Durant una sessió, GoHoop passa a un always-on display (pantalla sempre activa), inspirada en la pantalla Always-On dels mòbils, que mostra només el que el jugador necessita i estalvia bateria.",
+    "Durante una sesión, GoHoop pasa a un always-on display (pantalla siempre activa), inspirada en la pantalla Always-On de los móviles, que muestra solo lo que el jugador necesita y ahorra batería."
   ],
   "How should the app look during a session, when it has to stay on screen but battery is a constraint?": [
     "Com s’ha de veure l’app durant una sessió, quan ha de quedar-se a la pantalla però la bateria és una limitació?",
     "¿Cómo debe verse la app durante una sesión, cuando tiene que permanecer en pantalla pero la batería es una limitación?"
   ],
   "Keeping the full app on screen during the whole session, or an always-on display that only shows the essentials.": [
-    "Mantenir tota l’app a la pantalla durant tota la sessió, o una pantalla sempre activa que només mostri l’essencial.",
-    "Mantener toda la app en pantalla durante toda la sesión, o una pantalla siempre activa que solo muestre lo esencial."
+    "Mantenir tota l’app a la pantalla durant tota la sessió, o un always-on display que només mostri l’essencial.",
+    "Mantener toda la app en pantalla durante toda la sesión, o un always-on display que solo muestre lo esencial."
   ],
   "My tech background helped me understand the battery requirement, and I could talk it through with the developers and turn it into a design decision. Players do not need to see much information while they play, so I took inspiration from the Always-On display on phones, which keeps information visible while preserving battery.": [
     "La meva formació tècnica em va ajudar a entendre el requisit de la bateria, i vaig poder parlar-ho amb els desenvolupadors i convertir-ho en una decisió de disseny. Els jugadors no necessiten veure gaire informació mentre juguen, així que em vaig inspirar en la pantalla Always-On dels mòbils, que manté la informació visible i estalvia bateria.",
@@ -290,8 +290,8 @@ Object.assign(window.I18N, {
     "Controles de la sesión visibles: la vista de cámara con las estadísticas, el sonido y los controles del tipo de tiro, y el temporizador."
   ],
   "Session controls hidden: the always-on display only shows the shots made out of attempts and the time, until you touch the screen. This shows during the session after 10 seconds of the player not touching the screen, when they are playing and not using the phone.": [
-    "Controls de la sessió amagats: la pantalla sempre activa només mostra els tirs encertats sobre els intentats i el temps, fins que toques la pantalla. Apareix durant la sessió quan el jugador porta 10 segons sense tocar la pantalla, mentre juga i no fa servir el mòbil.",
-    "Controles de la sesión ocultos: la pantalla siempre activa solo muestra los tiros anotados sobre los intentados y el tiempo, hasta que tocas la pantalla. Aparece durante la sesión cuando el jugador lleva 10 segundos sin tocar la pantalla, mientras juega y no usa el móvil."
+    "Controls de la sessió amagats: l’always-on display només mostra els tirs encertats sobre els intentats i el temps, fins que toques la pantalla. Apareix durant la sessió quan el jugador porta 10 segons sense tocar la pantalla, mentre juga i no fa servir el mòbil.",
+    "Controles de la sesión ocultos: el always-on display solo muestra los tiros anotados sobre los intentados y el tiempo, hasta que tocas la pantalla. Aparece durante la sesión cuando el jugador lleva 10 segundos sin tocar la pantalla, mientras juega y no usa el móvil."
   ],
   "Completing the weekly goal fills the ring, the reward the Summary screen is built around.": [
     "Completar l’objectiu setmanal omple l’anell, la recompensa al voltant de la qual es construeix la pantalla Resum.",
@@ -334,16 +334,16 @@ Object.assign(window.I18N, {
     "El logotipo solo usa las líneas de un balón e integra en él nuestro elemento más distintivo, el Shooting Ring."
   ],
   "Orange (#F46A25) is kept for what is ours (brand identity), like the ring and the start button, while the app UI uses iOS system colours.": [
-    "El taronja (#F46A25) es reserva per al que és nostre (la identitat de marca), com l’anell i el botó per començar, mentre que la UI de l’app fa servir els colors del sistema d’iOS.",
-    "El naranja (#F46A25) se reserva para lo que es nuestro (la identidad de marca), como el anillo y el botón para empezar, mientras que la UI de la app usa los colores del sistema de iOS."
+    "El taronja (#F46A25) es reserva per al que és nostre (la Brand Identity), com l’anell i el botó per començar, mentre que la UI de l’app fa servir els colors del sistema d’iOS.",
+    "El naranja (#F46A25) se reserva para lo que es nuestro (la Brand Identity), como el anillo y el botón para empezar, mientras que la UI de la app usa los colores del sistema de iOS."
   ],
   "GoHoop is still being developed and needs more work, but the initial testing is promising and we are really optimistic on the project’s future. Regularly user testing is helping us improve a lot both in design and in tech aspects. Our next goals are to publish to App Store and apply for Apple Entrepreneurship Program in Indonesia. As a basketball player myself, I am really excited with this app. I have been loving not only designing and developing it, but also using it as a user.": [
-    "GoHoop encara està en desenvolupament i necessita més feina, però les primeres proves són prometedores i som molt optimistes amb el futur del projecte. Fer proves amb usuaris regularment ens està ajudant a millorar molt, tant en el disseny com en els aspectes tècnics. Els nostres propers objectius són publicar-la a l’App Store i presentar-nos a l’Apple Entrepreneurship Program a Indonèsia. Com a jugador de bàsquet, estic molt il·lusionat amb aquesta app. M’ha encantat no només dissenyar-la i desenvolupar-la, sinó també fer-la servir com a usuari.",
-    "GoHoop sigue en desarrollo y necesita más trabajo, pero las primeras pruebas son prometedoras y somos muy optimistas con el futuro del proyecto. Hacer pruebas con usuarios regularmente nos está ayudando a mejorar mucho, tanto en el diseño como en los aspectos técnicos. Nuestros próximos objetivos son publicarla en la App Store y presentarnos al Apple Entrepreneurship Program en Indonesia. Como jugador de baloncesto, estoy muy ilusionado con esta app. Me ha encantado no solo diseñarla y desarrollarla, sino también usarla como usuario."
+    "GoHoop encara està en desenvolupament i necessita més feina, però les primeres proves són prometedores i som molt optimistes amb el futur del projecte. Fer user testing (proves amb usuaris) regularment ens està ajudant a millorar molt, tant en el disseny com en els aspectes tècnics. Els nostres propers objectius són publicar-la a l’App Store i presentar-nos a l’Apple Entrepreneurship Program a Indonèsia. Com a jugador de bàsquet, estic molt il·lusionat amb aquesta app. M’ha encantat no només dissenyar-la i desenvolupar-la, sinó també fer-la servir com a usuari.",
+    "GoHoop sigue en desarrollo y necesita más trabajo, pero las primeras pruebas son prometedoras y somos muy optimistas con el futuro del proyecto. Hacer user testing (pruebas con usuarios) regularmente nos está ayudando a mejorar mucho, tanto en el diseño como en los aspectos técnicos. Nuestros próximos objetivos son publicarla en la App Store y presentarnos al Apple Entrepreneurship Program en Indonesia. Como jugador de baloncesto, estoy muy ilusionado con esta app. Me ha encantado no solo diseñarla y desarrollarla, sino también usarla como usuario."
   ],
   "Testing many times with people from outside the team caught what I could not see myself. Keeping a Decision log changed how I work, writing down the options and the evidence made me separate what we know from what is only my judgement, and showed me which decisions still need testing. The goal is to keep working that way, user testing, iterating, and documenting every decision. Another aspect I really appreciated, was working hand in hand with the tech team, as that allowed the design to quickly adapt to any tech constraints we faced.": [
-    "Fer proves moltes vegades amb gent de fora de l’equip va detectar el que jo sol no veia. Portar un Decision Log va canviar la meva manera de treballar: escriure les opcions i les evidències em va fer separar el que sabem del que només és el meu criteri, i em va mostrar quines decisions encara cal provar. L’objectiu és continuar treballant així: fent proves amb usuaris, iterant i documentant cada decisió. Un altre aspecte que vaig valorar molt va ser treballar colze a colze amb l’equip tècnic, perquè va permetre que el disseny s’adaptés ràpidament a qualsevol limitació tècnica que ens trobéssim.",
-    "Hacer pruebas muchas veces con gente de fuera del equipo detectó lo que yo solo no veía. Llevar un Decision Log cambió mi forma de trabajar: escribir las opciones y las evidencias me hizo separar lo que sabemos de lo que solo es mi criterio, y me mostró qué decisiones todavía hay que probar. El objetivo es seguir trabajando así: haciendo pruebas con usuarios, iterando y documentando cada decisión. Otro aspecto que valoré mucho fue trabajar codo con codo con el equipo técnico, porque permitió que el diseño se adaptara rápidamente a cualquier limitación técnica que nos encontráramos."
+    "Fer proves moltes vegades amb gent de fora de l’equip va detectar el que jo sol no veia. Portar un Decision Log va canviar la meva manera de treballar: escriure les opcions i les evidències em va fer separar el que sabem del que només és el meu criteri, i em va mostrar quines decisions encara cal provar. L’objectiu és continuar treballant així: fent user testing, iterant i documentant cada decisió. Un altre aspecte que vaig valorar molt va ser treballar colze a colze amb l’equip tècnic, perquè va permetre que el disseny s’adaptés ràpidament a qualsevol limitació tècnica que ens trobéssim.",
+    "Hacer pruebas muchas veces con gente de fuera del equipo detectó lo que yo solo no veía. Llevar un Decision Log cambió mi forma de trabajar: escribir las opciones y las evidencias me hizo separar lo que sabemos de lo que solo es mi criterio, y me mostró qué decisiones todavía hay que probar. El objetivo es seguir trabajando así: haciendo user testing, iterando y documentando cada decisión. Otro aspecto que valoré mucho fue trabajar codo con codo con el equipo técnico, porque permitió que el diseño se adaptara rápidamente a cualquier limitación técnica que nos encontráramos."
   ],
   "TRY GOHOOP YOURSELF": [
     "PROVA GOHOOP TU MATEIX",

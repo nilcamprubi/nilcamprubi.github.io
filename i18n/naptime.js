@@ -106,8 +106,8 @@ Object.assign(window.I18N, {
     "Naptime es una app de watchOS diseñada por un equipo de la Apple Developer Academy para ayudar a la gente a echarse la siesta sin despertarse “aturdida”. Eliges una siesta, Power, Long o una duración personalizada, te tumbas y el reloj se encarga del resto: te despierta con sonido y vibración, solo cuando ya has descansado lo suficiente."
   ],
   "My role in this project is that of a Product Designer, taking care of the UX of the nap flow, the visual identity and the design system, from the colour palette to the iconography.": [
-    "En aquest projecte el meu rol és el de dissenyador de producte, i m’encarrego de la UX del flux de la migdiada, la identitat visual i el sistema de disseny, des de la paleta de colors fins a la iconografia.",
-    "En este proyecto mi rol es el de diseñador de producto, y me encargo de la UX del flujo de la siesta, la identidad visual y el sistema de diseño, desde la paleta de colores hasta la iconografía."
+    "En aquest projecte el meu rol és el de Product Designer (dissenyador de producte), i m’encarrego de la UX del flow (flux) de la migdiada, la visual identity (identitat visual) i el design system (sistema de disseny), des de la paleta de colors fins a la iconografia.",
+    "En este proyecto mi rol es el de Product Designer (diseñador de producto), y me encargo de la UX del flow (flujo) de la siesta, la visual identity (identidad visual) y el design system (sistema de diseño), desde la paleta de colores hasta la iconografía."
   ],
   "With Smart Nap on, the watch wakes you up inside a time window, at the moment your body is rested and in a light sleep stage. After every nap, Nap Insights shows how long you slept and whether the room was quiet enough.": [
     "Amb Smart Nap activat, el rellotge et desperta dins d’una finestra de temps, en el moment en què el cos ha descansat i és en una fase de son lleuger. Després de cada migdiada, Nap Insights mostra quant has dormit i si l’habitació era prou silenciosa.",
@@ -186,8 +186,8 @@ Object.assign(window.I18N, {
     "El azul habitual de la mayoría de apps de sueño, y las pantallas de un blanco brillante del Mid-Fi, que eran más claras para anotar pero demasiado brillantes para una habitación oscura."
   ],
   "Mid-Fi: a bright white screen, good for testing the flow but not for a dark room.": [
-    "Mid-Fi: una pantalla d’un blanc brillant, bona per provar el flux però no per a una habitació fosca.",
-    "Mid-Fi: una pantalla de un blanco brillante, buena para probar el flujo pero no para una habitación oscura."
+    "Mid-Fi: una pantalla d’un blanc brillant, bona per provar el flow però no per a una habitació fosca.",
+    "Mid-Fi: una pantalla de un blanco brillante, buena para probar el flow pero no para una habitación oscura."
   ],
   "Hi-Fi: a dark purple gradient, with the nap button as the only glowing element.": [
     "Hi-Fi: un degradat lila fosc, amb el botó de la migdiada com a únic element que brilla.",
@@ -214,8 +214,8 @@ Object.assign(window.I18N, {
     "El silencio hace que la gente lo descubra por las malas, y bloquear una duración resultaba paternalista, porque hay gente que conoce su propio sueño. Un mensaje corto mantiene la decisión en sus manos. En el Hi-Fi, el dial giratorio en minutos se convirtió en selectores de horas y minutos, y el mensaje ganó un icono de aviso o de verificación para que se entienda de un vistazo."
   ],
   "The single rotary dial of the Mid-Fi, and a stricter flow that would have stopped bad naps altogether.": [
-    "L’únic dial giratori del Mid-Fi, i un flux més estricte que hauria impedit del tot les males migdiades.",
-    "El único dial giratorio del Mid-Fi, y un flujo más estricto que habría impedido del todo las malas siestas."
+    "L’únic dial giratori del Mid-Fi, i un flow més estricte que hauria impedit del tot les males migdiades.",
+    "El único dial giratorio del Mid-Fi, y un flow más estricto que habría impedido del todo las malas siestas."
   ],
   "Mid-Fi: one rotary dial counting minutes, with the warning as plain text.": [
     "Mid-Fi: un sol dial giratori que compta minuts, amb l’avís en text pla.",
@@ -338,8 +338,8 @@ Object.assign(window.I18N, {
     "Los tokens de color, y por qué morado: calma sin activar el estado de vigilia."
   ],
   "Naptime is a simple yet powerful app, following all watchOS Human Interface Guidelines and leveraging all the advantages of operating on an Apple Watch. It is minimal and used with as little interactions as possible, as all watchOS apps should. Additionally, it also extends beyond the app, with Complications, Smart Stack widgets and a Live Activity to start or stop a nap from the watch face, all built on a small design system of colours, typography and SF Symbols.": [
-    "Naptime és una app senzilla però potent, que segueix totes les Human Interface Guidelines de watchOS i aprofita tots els avantatges de funcionar en un Apple Watch. És minimalista i es fa servir amb el mínim d’interaccions possible, com hauria de ser qualsevol app de watchOS. A més, va més enllà de l’app, amb Complications, widgets de la Smart Stack i una Live Activity per començar o aturar una migdiada des de l’esfera del rellotge, tot construït sobre un petit sistema de disseny de colors, tipografia i SF Symbols.",
-    "Naptime es una app sencilla pero potente, que sigue todas las Human Interface Guidelines de watchOS y aprovecha todas las ventajas de funcionar en un Apple Watch. Es minimalista y se usa con el mínimo de interacciones posible, como debería ser cualquier app de watchOS. Además, va más allá de la app, con Complications, widgets de la Smart Stack y una Live Activity para empezar o detener una siesta desde la esfera del reloj, todo construido sobre un pequeño sistema de diseño de colores, tipografía y SF Symbols."
+    "Naptime és una app senzilla però potent, que segueix totes les Human Interface Guidelines de watchOS i aprofita tots els avantatges de funcionar en un Apple Watch. És minimalista i es fa servir amb el mínim d’interaccions possible, com hauria de ser qualsevol app de watchOS. A més, va més enllà de l’app, amb Complications, widgets de la Smart Stack i una Live Activity per començar o aturar una migdiada des de l’esfera del rellotge, tot construït sobre un petit design system de colors, tipografia i SF Symbols.",
+    "Naptime es una app sencilla pero potente, que sigue todas las Human Interface Guidelines de watchOS y aprovecha todas las ventajas de funcionar en un Apple Watch. Es minimalista y se usa con el mínimo de interacciones posible, como debería ser cualquier app de watchOS. Además, va más allá de la app, con Complications, widgets de la Smart Stack y una Live Activity para empezar o detener una siesta desde la esfera del reloj, todo construido sobre un pequeño design system de colores, tipografía y SF Symbols."
   ],
   "Designing for someone who is about to fall asleep turned every choice upside down: the best screen while napping is almost no screen at all, just black with a soft glow, and colour became a functional decision rather than a brand one. On a watch every extra tap or warning costs more than on a phone, so I learnt to cut steps, like the environment check, and move information to the moment it is actually useful.": [
     "Dissenyar per a algú que està a punt d’adormir-se va capgirar cada decisió: la millor pantalla mentre fas la migdiada és gairebé cap pantalla, només negre amb una llum suau, i el color es va convertir en una decisió funcional més que no pas de marca. En un rellotge, cada toc o avís de més costa més que en un mòbil, així que vaig aprendre a eliminar passos, com la comprovació de l’entorn, i a portar la informació al moment en què és realment útil.",
@@ -350,8 +350,8 @@ Object.assign(window.I18N, {
     "EXPLORA NAPTIME"
   ],
   "The whole process lives in the Sketch file, from the Mid-Fi wireframes to the final screens, widgets and design system.": [
-    "Tot el procés és al fitxer de Sketch, des dels wireframes Mid-Fi fins a les pantalles finals, els widgets i el sistema de disseny.",
-    "Todo el proceso está en el archivo de Sketch, desde los wireframes Mid-Fi hasta las pantallas finales, los widgets y el sistema de diseño."
+    "Tot el procés és al fitxer de Sketch, des dels wireframes Mid-Fi fins a les pantalles finals, els widgets i el design system.",
+    "Todo el proceso está en el archivo de Sketch, desde los wireframes Mid-Fi hasta las pantallas finales, los widgets y el design system."
   ],
   "See the Sketch file": [
     "Veure el fitxer de Sketch",

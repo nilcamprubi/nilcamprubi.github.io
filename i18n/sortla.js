@@ -82,8 +82,8 @@ Object.assign(window.I18N, {
     "Icono de la app Sortla: un contenedor bajo los símbolos de las tres categorías"
   ],
   "Sortla design system colour page": [
-    "Pàgina de colors del sistema de disseny de Sortla",
-    "Página de colores del sistema de diseño de Sortla"
+    "Pàgina de colors del design system de Sortla",
+    "Página de colores del design system de Sortla"
   ],
   "A SMART SORTING STATION: POINT A CAMERA AT YOUR TRASH, GET THE RIGHT BIN": [
     "UNA ESTACIÓ DE CLASSIFICACIÓ INTEL·LIGENT: APUNTA UNA CÀMERA A LES TEVES DEIXALLES I OBTÉN EL CONTENIDOR CORRECTE",
@@ -102,12 +102,12 @@ Object.assign(window.I18N, {
     "Sortla es una estación de clasificación inteligente que un equipo de 5 personas empezó en la Apple Developer Academy, dentro de un reto comunitario con Eco Tourism Bali. Un iPad y una cámara montados sobre los contenedores identifican cada residuo en tiempo real e iluminan el contenedor al que va: Organic, Residual o Inorganic."
   ],
   "My role in this project is that of a Product Designer, one of the two designers in the team. I focused specially on the UX of the sorting station, testing with real users from early stages and adapting the UX to it.": [
-    "En aquest projecte el meu rol és el de dissenyador de producte, un dels dos dissenyadors de l’equip. Em vaig centrar especialment en la UX de l’estació de classificació, fent proves amb usuaris reals des de les primeres fases i adaptant-hi la UX.",
-    "En este proyecto mi rol es el de diseñador de producto, uno de los dos diseñadores del equipo. Me centré especialmente en la UX de la estación de clasificación, haciendo pruebas con usuarios reales desde las primeras fases y adaptando la UX a ellas."
+    "En aquest projecte el meu rol és el de Product Designer (dissenyador de producte), un dels dos dissenyadors de l’equip. Em vaig centrar especialment en la UX de l’estació de classificació, fent user testing (proves) amb usuaris reals des de les primeres fases i adaptant-hi la UX.",
+    "En este proyecto mi rol es el de Product Designer (diseñador de producto), uno de los dos diseñadores del equipo. Me centré especialmente en la UX de la estación de clasificación, haciendo user testing (pruebas) con usuarios reales desde las primeras fases y adaptando la UX a ellas."
   ],
   "2 Product Designers (myself included), 3 developers": [
-    "2 dissenyadors de producte (jo inclòs), 3 desenvolupadors",
-    "2 diseñadores de producto (yo incluido), 3 desarrolladores"
+    "2 Product Designers (jo inclòs), 3 desenvolupadors",
+    "2 Product Designers (yo incluido), 3 desarrolladores"
   ],
   "in use at the Academy with a loaned iPad.": [
     "en ús a l’Academy amb un iPad cedit.",
@@ -122,8 +122,8 @@ Object.assign(window.I18N, {
     "Bali genera unas 3.436 toneladas de residuos al día, y solo el 29% se gestionó correctamente en 2025. Desde abril de 2026, los recolectores ya no recogen residuos sin separar, y el vertedero de Suwung, que daba servicio a la mayor parte del sur, dejó de aceptar residuos orgánicos y cerró en agosto de 2026."
   ],
   "Our community partner was Eco Tourism Bali, who verify sustainable hotels and restaurants. We did desk research on Bali’s waste system and interviewed their members, like Over the Moon, the first eco-friendly restaurant in Sanur. What we learnt from all these, was the following:": [
-    "El nostre soci comunitari va ser Eco Tourism Bali, que certifica hotels i restaurants sostenibles. Vam fer recerca documental sobre el sistema de residus de Bali i vam entrevistar els seus membres, com Over the Moon, el primer restaurant ecològic de Sanur. El que vam aprendre de tot això va ser el següent:",
-    "Nuestro socio comunitario fue Eco Tourism Bali, que certifica hoteles y restaurantes sostenibles. Hicimos investigación documental sobre el sistema de residuos de Bali y entrevistamos a sus miembros, como Over the Moon, el primer restaurante ecológico de Sanur. Lo que aprendimos de todo ello fue lo siguiente:"
+    "El nostre soci comunitari va ser Eco Tourism Bali, que certifica hotels i restaurants sostenibles. Vam fer desk research (recerca documental) sobre el sistema de residus de Bali i vam entrevistar els seus membres, com Over the Moon, el primer restaurant ecològic de Sanur. El que vam aprendre de tot això va ser el següent:",
+    "Nuestro socio comunitario fue Eco Tourism Bali, que certifica hoteles y restaurantes sostenibles. Hicimos desk research (investigación documental) sobre el sistema de residuos de Bali y entrevistamos a sus miembros, como Over the Moon, el primer restaurante ecológico de Sanur. Lo que aprendimos de todo ello fue lo siguiente:"
   ],
   "Sorting is mandatory, but nobody shows how.": [
     "Separar és obligatori, però ningú no ensenya com fer-ho.",
@@ -266,8 +266,8 @@ Object.assign(window.I18N, {
     "Un mensaje “Well sorted!” en la esquina inferior, una gran alerta “Wrong Bin!!” en el centro de la pantalla, o feedback en la etiqueta del contenedor."
   ],
   "Feedback in a corner pulled the eye away from the bin, and a big alert blocked the camera view. On the label, the feedback stays where the action is, and a subtle sound, inspired by Apple Pay, confirms it without anyone reading. We also designed four ways of guiding the throw (a growing label, a call to action under it, highlighting the bin’s section and arrows) to test them side by side.": [
-    "El feedback a la cantonada apartava la mirada del contenidor, i una alerta gran tapava la vista de la càmera. A l’etiqueta, el feedback es queda on passa l’acció, i un so subtil, inspirat en Apple Pay, ho confirma sense que ningú hagi de llegir. També vam dissenyar quatre maneres de guiar el llançament (una etiqueta que creix, una crida a l’acció a sota, ressaltar la secció del contenidor i fletxes) per provar-les una al costat de l’altra.",
-    "El feedback en la esquina apartaba la mirada del contenedor, y una alerta grande tapaba la vista de la cámara. En la etiqueta, el feedback se queda donde pasa la acción, y un sonido sutil, inspirado en Apple Pay, lo confirma sin que nadie tenga que leer. También diseñamos cuatro formas de guiar el lanzamiento (una etiqueta que crece, una llamada a la acción debajo, resaltar la sección del contenedor y flechas) para probarlas una al lado de la otra."
+    "El feedback a la cantonada apartava la mirada del contenidor, i una alerta gran tapava la vista de la càmera. A l’etiqueta, el feedback es queda on passa l’acció, i un so subtil, inspirat en Apple Pay, ho confirma sense que ningú hagi de llegir. També vam dissenyar quatre maneres de guiar el llançament (una etiqueta que creix, una call to action (crida a l’acció) a sota, ressaltar la secció del contenidor i fletxes) per provar-les una al costat de l’altra.",
+    "El feedback en la esquina apartaba la mirada del contenedor, y una alerta grande tapaba la vista de la cámara. En la etiqueta, el feedback se queda donde pasa la acción, y un sonido sutil, inspirado en Apple Pay, lo confirma sin que nadie tenga que leer. También diseñamos cuatro formas de guiar el lanzamiento (una etiqueta que crece, una call to action (llamada a la acción) debajo, resaltar la sección del contenedor y flechas) para probarlas una al lado de la otra."
   ],
   "A big, impossible to miss alert. The label is more subtle, so the sound has to do part of the work.": [
     "Una alerta gran, impossible de no veure. L’etiqueta és més subtil, així que el so ha de fer part de la feina.",
@@ -322,12 +322,12 @@ Object.assign(window.I18N, {
     "El icono de la app Sortla: un contenedor y las 3 categorías de clasificación."
   ],
   "The design system: category colours that match the physical bins, and a translucent UI that never hides the camera feed.": [
-    "El sistema de disseny: colors de categoria que coincideixen amb els contenidors físics, i una UI translúcida que mai no tapa la imatge de la càmera.",
-    "El sistema de diseño: colores de categoría que coinciden con los contenedores físicos, y una UI translúcida que nunca tapa la imagen de la cámara."
+    "El design system (sistema de disseny): colors de categoria que coincideixen amb els contenidors físics, i una UI translúcida que mai no tapa la imatge de la càmera.",
+    "El design system (sistema de diseño): colores de categoría que coinciden con los contenedores físicos, y una UI translúcida que nunca tapa la imagen de la cámara."
   ],
   "Sortla already runs on an iPad above the bins at the Apple Developer Academy Bali, counting every throw and flagging misplaced waste in its stats. Wais’s & Nanda’s feedback made us cut most of the text on screen, light up only the right bin and move the feedback onto it. The app is really adapted to the Academy, following the actual building’s & Apple’s design system so it merged completely with the rest of devices and screens in the academy.": [
-    "Sortla ja funciona en un iPad sobre els contenidors de l’Apple Developer Academy Bali, comptant cada llançament i marcant els residus mal classificats a les seves estadístiques. El feedback d’en Wais i la Nanda ens va fer eliminar la major part del text de la pantalla, il·luminar només el contenidor correcte i portar-hi el feedback. L’app està molt adaptada a l’Academy, seguint el sistema de disseny del mateix edifici i d’Apple, de manera que s’integra completament amb la resta de dispositius i pantalles de l’Academy.",
-    "Sortla ya funciona en un iPad sobre los contenedores de la Apple Developer Academy Bali, contando cada lanzamiento y marcando los residuos mal clasificados en sus estadísticas. El feedback de Wais y Nanda nos hizo eliminar la mayor parte del texto de la pantalla, iluminar solo el contenedor correcto y llevar el feedback a él. La app está muy adaptada a la Academy, siguiendo el sistema de diseño del propio edificio y de Apple, de modo que se integra por completo con el resto de dispositivos y pantallas de la Academy."
+    "Sortla ja funciona en un iPad sobre els contenidors de l’Apple Developer Academy Bali, comptant cada llançament i marcant els residus mal classificats a les seves estadístiques. El feedback d’en Wais i la Nanda ens va fer eliminar la major part del text de la pantalla, il·luminar només el contenidor correcte i portar-hi el feedback. L’app està molt adaptada a l’Academy, seguint el design system del mateix edifici i d’Apple, de manera que s’integra completament amb la resta de dispositius i pantalles de l’Academy.",
+    "Sortla ya funciona en un iPad sobre los contenedores de la Apple Developer Academy Bali, contando cada lanzamiento y marcando los residuos mal clasificados en sus estadísticas. El feedback de Wais y Nanda nos hizo eliminar la mayor parte del texto de la pantalla, iluminar solo el contenedor correcto y llevar el feedback a él. La app está muy adaptada a la Academy, siguiendo el design system del propio edificio y de Apple, de modo que se integra por completo con el resto de dispositivos y pantallas de la Academy."
   ],
   "Designing for a screen nobody holds changed how I think about UI: people glance at it for a second while throwing, from any side of the bin, so colour, symbols and position matter far more than words. What looked clear in Figma, like a corner message or a split banner, slowed people down at the real bin.": [
     "Dissenyar per a una pantalla que ningú no aguanta a la mà va canviar la meva manera de pensar la UI: la gent hi dona un cop d’ull d’un segon mentre llença, des de qualsevol costat del contenidor, així que el color, els símbols i la posició importen molt més que les paraules. El que semblava clar a Figma, com un missatge a la cantonada o un bàner dividit, alentia la gent davant del contenidor real.",
