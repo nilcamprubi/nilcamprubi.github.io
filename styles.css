@@ -180,6 +180,18 @@ input:focus-visible {
 .hero__line--2 { top: calc(130em / 128);    left: calc(1em / 128); }
 .hero__line--3 { top: calc(260em / 128);    left: calc(4em / 128); }
 
+/* Where the line box sits around the letters depends on each browser's reading of
+   the font's ascent/descent, so Safari can draw the name a few px higher than Chrome.
+   Trimming each line to cap height → baseline places the letters by the glyphs
+   themselves: the baseline lands at 123/128 em into each 130/128 em row, as in Figma,
+   so the bottom of VILADEMUNT touches the stripe in every browser. */
+@supports (text-box: trim-both cap alphabetic) {
+  .hero__line { text-box: trim-both cap alphabetic; }
+  .hero__line--1 { top: calc(19.32em / 128); }
+  .hero__line--2 { top: calc(149.32em / 128); }
+  .hero__line--3 { top: calc(279.32em / 128); }
+}
+
 .filler {
   position: absolute;
   left:   calc(var(--x) * 1em / 128);
@@ -634,6 +646,9 @@ input:focus-visible {
     position: relative;
     left: auto; top: auto;
     font-size: calc((100vw - 40px) / 5.2);
+    /* end the block 3/128 em above the last baseline, as on desktop (804 vs 807),
+       so the stripe meets the bottom of VILADEMUNT instead of leaving a gap */
+    height: calc(380em / 128);
   }
   .hero__role {
     position: relative;
