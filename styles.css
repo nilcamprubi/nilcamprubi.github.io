@@ -191,8 +191,8 @@ input:focus-visible {
 
 .hero__role {
   position: absolute;
-  right: calc(76 * var(--u));
-  top: calc(696 * var(--u));
+  left: calc(72 * var(--u));
+  top: calc(294 * var(--u));
   font-size: calc(96 * var(--u));
   font-weight: 200;
   line-height: calc(130 * var(--u));
@@ -635,10 +635,10 @@ input:focus-visible {
   }
   .hero__role {
     position: relative;
-    right: auto; top: auto;
-    align-self: flex-end;
-    margin-top: 16px;
-    margin-bottom: -0.2em;
+    left: auto; top: auto;
+    order: -1;
+    align-self: flex-start;
+    margin-bottom: 8px;
     font-size: 12vw;
     line-height: 1.35;
   }
