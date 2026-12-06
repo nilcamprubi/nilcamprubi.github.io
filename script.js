@@ -1,0 +1,66 @@
+// Horizontal accordions: one panel open at a time.
+// Hovering (with a short intent delay, so sweeping the mouse across doesn't flick
+// through panels), focusing or tapping a collapsed panel opens it.
+// On small screens every panel stays open and stacks vertically.
+const mobile = window.matchMedia("(max-width: 900px)");
+const HOVER_INTENT_MS = 90;
+
+document.querySelectorAll(".accordion").forEach((accordion) => {
+  const panels = [...accordion.querySelectorAll(":scope > .panel")];
+  let current = panels.find((p) => p.classList.contains("is-open")) || panels[0];
+  let hoverTimer = null;
+
+  const open = (panel) => {
+    clearTimeout(hoverTimer);
+    if (mobile.matches || panel === current) return;
+    current = panel;
+    panels.forEach((p) => p.classList.toggle("is-open", p === panel));
+  };
+
+  panels.forEach((panel) => {
+    panel.addEventListener("pointerenter", (e) => {
+      if (e.pointerType !== "mouse") return; // touch opens on tap instead
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(() => open(panel), HOVER_INTENT_MS);
+    });
+    panel.addEventListener("pointerleave", () => clearTimeout(hoverTimer));
+    panel.addEventListener("focusin", () => open(panel));
+    panel.addEventListener("click", () => open(panel));
+  });
+
+  const sync = () => {
+    panels.forEach((p) => p.classList.toggle("is-open", mobile.matches || p === current));
+  };
+  mobile.addEventListener("change", sync);
+  sync();
+});
+
+// The rows have a fixed height (Figma's), but on narrower screens or in a longer
+// language the open content can need more. Grow a row just enough so nothing is cut.
+const fitRows = () => {
+  document.querySelectorAll(".accordion").forEach((row) => {
+    row.style.height = "";
+    if (mobile.matches) return;
+    const rowStyle = getComputedStyle(row);
+    const borders = parseFloat(rowStyle.borderTopWidth) + parseFloat(rowStyle.borderBottomWidth);
+    let needed = 0;
+    row.querySelectorAll(":scope > .panel > .panel__full, :scope > .panel > .panel__compact").forEach((layer) => {
+      const s = getComputedStyle(layer);
+      const kids = [...layer.children].filter((k) => k.offsetParent !== null);
+      const gap = parseFloat(s.rowGap) || 0;
+      // flex items may be squeezed below their content, so take whichever is taller
+      const content = kids.reduce((sum, k) => sum + Math.max(k.getBoundingClientRect().height, k.scrollHeight), 0) + gap * Math.max(0, kids.length - 1);
+      needed = Math.max(needed, Math.ceil(content + parseFloat(s.paddingTop) + parseFloat(s.paddingBottom)));
+    });
+    if (needed + borders > row.getBoundingClientRect().height) row.style.height = `${needed + borders}px`;
+  });
+};
+let fitFrame = 0;
+const scheduleFit = () => {
+  cancelAnimationFrame(fitFrame);
+  fitFrame = requestAnimationFrame(fitRows);
+};
+window.addEventListener("resize", scheduleFit);
+document.addEventListener("languagechange:site", scheduleFit);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
+fitRows();

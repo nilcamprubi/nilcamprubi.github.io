@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nil Camprubí Vilademunt · UI/UX Designer</title>
+  <meta name="description" content="Portfolio of Nil Camprubí Vilademunt, UI/UX designer based in Barcelona.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" as="image" href="assets/img/gohoop.webp">
+  <script>
+    // Hide the name until Oswald is ready, so the counter fillers never sit on a fallback font.
+    document.documentElement.classList.add("fonts-loading");
+    (function () {
+      var done = function () { document.documentElement.classList.remove("fonts-loading"); };
+      if (document.fonts && document.fonts.load) {
+        Promise.all([
+          document.fonts.load('700 128px "Oswald"'),
+          document.fonts.load('200 96px "Oswald"')
+        ]).then(done, done);
+      } else { done(); }
+      setTimeout(done, 2500);
+    })();
+  </script>
+  <script>
+    // Pick the language before the first paint (same rule as i18n.js): saved choice,
+    // then the browser's languages, then English. Hide the page until it is translated.
+    (function () {
+      var l = null, d = document.documentElement;
+      try { l = localStorage.getItem("lang"); } catch (e) {}
+      if (["en", "ca", "es"].indexOf(l) === -1) {
+        l = "en";
+        var p = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < p.length; i++) {
+          var c = String(p[i]).toLowerCase().split("-")[0];
+          if (c === "en" || c === "ca" || c === "es") { l = c; break; }
+        }
+      }
+      d.lang = l;
+      if (l !== "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="lang-switch" data-i18n-skip>
+      <button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English">
+        <span class="lang__label">ENG</span>
+        <img src="assets/icons/chevron.svg" width="12" height="11" alt="">
+      </button>
+      <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language">
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ca" lang="ca"><span>Català</span><span class="lang-menu__code">CAT</span></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en"><span>English</span><span class="lang-menu__code">ENG</span></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><span>Español</span><span class="lang-menu__code">ESP</span></button></li>
+      </ul>
+    </div>
+
+    <h1 class="hero__name" aria-label="Nil Camprubí Vilademunt">
+      <span class="hero__line hero__line--1" aria-hidden="true">NIL</span>
+      <span class="hero__line hero__line--2" aria-hidden="true">CAMPRUBÍ</span>
+      <span class="hero__line hero__line--3" aria-hidden="true">VILADEMUNT</span>
+      <!-- White blocks that fill the letter counters -->
+      <span class="filler" style="--x:186; --y:306; --w:28; --h:45" aria-hidden="true"></span>
+      <span class="filler" style="--x:261; --y:292; --w:28; --h:76" aria-hidden="true"></span>
+      <span class="filler" style="--x:99;  --y:176; --w:18; --h:49" aria-hidden="true"></span>
+      <span class="filler" style="--x:261; --y:162; --w:28; --h:38" aria-hidden="true"></span>
+      <span class="filler" style="--x:331; --y:162; --w:28; --h:38" aria-hidden="true"></span>
+      <span class="filler" style="--x:480; --y:163; --w:28; --h:77" aria-hidden="true"></span>
+    </h1>
+
+    <p class="hero__role">UI/UX Designer</p>
+  </header>
+
+  <main class="content">
+
+    <!--
+      Horizontal accordions. Every panel has two layers:
+      .panel__compact - what shows while collapsed (decorative, hidden from screen readers)
+      .panel__full    - the open content, laid out at its final width so it never re-wraps
+                        while the panel animates; the panel's overflow reveals it.
+    -->
+
+    <!-- About row: About · Skills · Tools -->
+    <section class="accordion about-row" aria-label="About me">
+      <article class="panel about is-open" tabindex="0">
+        <div class="panel__compact" aria-hidden="true">
+          <p class="compact-title">Hi, I'm Nil!</p>
+        </div>
+        <div class="panel__full about__full">
+          <div class="about__top">
+            <h2 class="about__title">Hi, I'm Nil!</h2>
+            <div class="about__text">
+              <p>I am UI/UX designer for whom intentionality is everything, behind every design decision there must be deep reasoning. Crafting and taking care of every detail is what I enjoy the most.</p>
+              <p>Human-centered design is what I truly believe in, I am committed to creating intuitive experiences that genuinely solve user needs.</p>
+              <p>I have a tech background (Software Engineering) and that allows me to anticipate tech needs and work with them hand-in-hand.</p>
+            </div>
+            <a class="button about__cv" href="assets/cv/Nil-Camprubi-Vilademunt-CV.pdf" target="_blank" rel="noopener">View my CV</a>
+          </div>
+          <div class="about__footer">
+            <div class="about__links">
+              <a href="https://www.linkedin.com/in/nil-camprubi-vilademunt/" target="_blank" rel="noopener" aria-label="LinkedIn"><img src="assets/icons/linkedin.svg" width="32" height="32" alt=""></a>
+              <a href="https://www.instagram.com/nilcamprubi/" target="_blank" rel="noopener" aria-label="Instagram"><img src="assets/icons/instagram.svg" width="32" height="32" alt=""></a>
+              <a href="mailto:nilcamprubi@icloud.com" aria-label="Email"><img src="assets/icons/mail.svg" width="32" height="32" alt=""></a>
+              <a class="about__email" href="mailto:nilcamprubi@icloud.com">nilcamprubi@icloud.com</a>
+            </div>
+            <p class="about__location">Barcelona, Catalunya</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel skills" tabindex="0">
+        <div class="panel__compact" aria-hidden="true">
+          <p class="compact-title">Skills</p>
+          <ul class="skills__list">
+            <li>UI/UX</li>
+            <li>Human-Centered Design</li>
+            <li>Product Design</li>
+            <li>User Research</li>
+            <li>Microinteractions</li>
+          </ul>
+        </div>
+        <div class="panel__full">
+          <h2 class="full-title">Skills</h2>
+          <ul class="skills__list skills__list--full">
+            <li>UI/UX</li>
+            <li>Human-Centered Design</li>
+            <li>Product Design</li>
+            <li>User Research</li>
+            <li>Microinteractions</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="panel tools" tabindex="0">
+        <div class="panel__compact" aria-hidden="true">
+          <p class="compact-title">Tools</p>
+          <ul class="tools__list">
+            <li><img class="tool-logo" src="assets/icons/figma-app-icon.png" width="40" height="40" alt=""></li>
+            <li><img class="tool-logo" src="assets/icons/sketch-app-icon.png" width="40" height="40" alt=""></li>
+            <li><img class="tool-logo" src="assets/icons/claude-app-icon.png" width="40" height="40" alt=""></li>
+            <li><img class="tool-logo" src="assets/icons/procreate-app-icon.png" width="40" height="40" alt=""></li>
+            <li><img class="tool-logo" src="assets/icons/photoshop-app-icon.png" width="40" height="40" alt=""></li>
+          </ul>
+        </div>
+        <div class="panel__full">
+          <h2 class="full-title">Tools</h2>
+          <ul class="tools__list tools__list--full">
+            <li class="tool"><img class="tool-logo" src="assets/icons/figma-app-icon.png" width="48" height="48" alt=""><span>Figma</span></li>
+            <li class="tool"><img class="tool-logo" src="assets/icons/sketch-app-icon.png" width="48" height="48" alt=""><span>Sketch</span></li>
+            <li class="tool"><img class="tool-logo" src="assets/icons/claude-app-icon.png" width="48" height="48" alt=""><span>Claude</span></li>
+            <li class="tool"><img class="tool-logo" src="assets/icons/procreate-app-icon.png" width="48" height="48" alt=""><span>Procreate</span></li>
+            <li class="tool"><img class="tool-logo" src="assets/icons/photoshop-app-icon.png" width="48" height="48" alt=""><span>Photoshop</span></li>
+          </ul>
+        </div>
+      </article>
+    </section>
+
+    <!-- My Projects -->
+    <section class="projects-heading" id="projects">
+      <h2>My Projects</h2>
+    </section>
+
+    <!-- Projects row: GoHoop · Sortla · Naptime -->
+    <section class="accordion projects-row" aria-label="Projects">
+      <article class="panel project project--gohoop is-open" tabindex="0">
+        <div class="project__bg" aria-hidden="true"><img src="assets/img/gohoop.webp" alt="" decoding="async"></div>
+        <div class="panel__compact" aria-hidden="true"><p class="project__compact-title">GOHOOP</p></div>
+        <div class="panel__full project__full">
+          <h3 class="project__title">GOHOOP</h3>
+          <p class="project__desc">Gohoop is a project that was started in the Apple Developer Academy by a team of 6 people. The project currently consists on an iOS app that acts as a digital teammate for basketball players; that means helping them count their shots, track their progress, and encouraging them to train.</p>
+          <a class="button" href="gohoop.html">Know more</a>
+        </div>
+      </article>
+
+      <article class="panel project project--sortla" tabindex="0">
+        <div class="project__bg" aria-hidden="true"><img src="assets/img/sortla.webp" alt="" decoding="async"></div>
+        <div class="panel__compact" aria-hidden="true"><p class="project__compact-title">SORTLA</p></div>
+        <div class="panel__full project__full">
+          <h3 class="project__title">SORTLA</h3>
+          <p class="project__desc">Sortla is a project that was started in the Apple Developer Academy by a team of 5 people, together with Eco Tourism Bali. The project consists of an iPad app that turns a set of bins into a smart sorting station; that means a camera above the bins recognises each piece of waste, lights up the bin it belongs in, and tracks how well the waste is being sorted.</p>
+          <a class="button" href="sortla.html">Know more</a>
+        </div>
+      </article>
+
+      <article class="panel project project--naptime" tabindex="0">
+        <div class="project__bg" aria-hidden="true"><img src="assets/img/naptime.webp" alt="" decoding="async"></div>
+        <div class="panel__compact" aria-hidden="true"><p class="project__compact-title">NAPTIME</p></div>
+        <div class="panel__full project__full">
+          <h3 class="project__title">NAPTIME</h3>
+          <p class="project__desc">Naptime is a project that was designed in the Apple Developer Academy by WatchDawgs, our team. The project consists of an Apple Watch app that times your nap around your sleep cycles; that means suggesting the right nap length, waking you up at the right moment, and showing you how restful your nap was.</p>
+          <a class="button" href="naptime.html">Know more</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__info">
+        <div class="footer__heading">
+          <p class="footer__title">Nil Camprubí Vilademunt</p>
+          <p class="footer__subtitle">UI/UX Designer Portfolio</p>
+        </div>
+        <ul class="contacts">
+          <li><img src="assets/icons/contact-mail.svg" width="24" height="24" alt=""><a href="mailto:nilcamprubi@icloud.com">nilcamprubi@icloud.com</a></li>
+          <li><img src="assets/icons/contact-phone.svg" width="24" height="24" alt=""><a href="tel:+34690718364">+34 690718364</a></li>
+          <li><img src="assets/icons/contact-linkedin.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.linkedin.com/in/nil-camprubi-vilademunt/" target="_blank" rel="noopener">Check my LinkedIn<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><img src="assets/icons/contact-instagram.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.instagram.com/nilcamprubi/" target="_blank" rel="noopener">Check my Instagram<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__enquiry">
+        <div class="footer__heading">
+          <p class="footer__title">Let’s work together!</p>
+          <p class="footer__subtitle">I am always open to hearing about new ideas and projects.</p>
+        </div>
+        <form class="enquiry" action="mailto:nilcamprubi@icloud.com" method="get" enctype="text/plain">
+          <label class="visually-hidden" for="message">Your message</label>
+          <input class="enquiry__input" id="message" name="body" type="text" placeholder="Write your message" autocomplete="off">
+        </form>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script src="i18n/common.js"></script>
+  <script src="i18n/index.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GoHoop · Nil Camprubí Vilademunt</title>
+  <meta name="description" content="GoHoop case study: a digital basketball teammate on your phone that tracks shots, shows progress and encourages players to train.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <script>
+    // Pick the language before the first paint (same rule as i18n.js): saved choice,
+    // then the browser's languages, then English. Hide the page until it is translated.
+    (function () {
+      var l = null, d = document.documentElement;
+      try { l = localStorage.getItem("lang"); } catch (e) {}
+      if (["en", "ca", "es"].indexOf(l) === -1) {
+        l = "en";
+        var p = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < p.length; i++) {
+          var c = String(p[i]).toLowerCase().split("-")[0];
+          if (c === "en" || c === "ca" || c === "es") { l = c; break; }
+        }
+      }
+      d.lang = l;
+      if (l !== "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Hero -->
+  <header class="case-hero">
+    <div class="cover" aria-hidden="true"><img src="assets/img/gohoop/hero.webp" alt=""></div>
+
+    <div class="case-hero__bar">
+      <a class="back-link" href="index.html#projects">
+        <span class="back-link__icon"><img src="assets/icons/arrow-left.svg" width="8.5" height="14.5" alt=""></span>
+        <span>Back to portfolio</span>
+      </a>
+      <div class="lang-switch" data-i18n-skip>
+        <button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English">
+          <span class="lang__label">ENG</span>
+          <img src="assets/icons/chevron.svg" width="12" height="11" alt="">
+        </button>
+        <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language">
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ca" lang="ca"><span>Català</span><span class="lang-menu__code">CAT</span></button></li>
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en"><span>English</span><span class="lang-menu__code">ENG</span></button></li>
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><span>Español</span><span class="lang-menu__code">ESP</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-hero__title-block">
+      <h1 class="case-hero__title">GOHOOP</h1>
+      <p class="case-hero__tagline">DIGITAL BASKETBALL TEAMMATE ON YOUR PHONE: TRACKING SHOTS, CHECKING PROGRESS &amp; ENCOURAGEMENT</p>
+      <p class="case-hero__date">October 2026 - Present</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section class="intro">
+      <div class="intro__text">
+        <h2 class="section-title">WHAT IS GOHOOP?</h2>
+        <div class="prose">
+          <p>Gohoop is a project that was started in the Apple Developer Academy by a team of 6 people. The project currently consists on an iOS app that acts as a digital teammate for basketball players; that means helping them count their shots, track their progress, and encouraging them to train.</p>
+          <p>My role in this project is of a Product Designer, taking care of all the design aspects of it, from the UI/UX of the iOS app, to the Brand Identity.</p>
+          <p>The app is still in development and being iterated on. The team aim is to publish on App Store before the end of the year &amp; apply for Apple Entrepreneurship Institute.</p>
+        </div>
+      </div>
+      <div class="intro__image">
+        <img src="assets/img/gohoop/key.webp" alt="GoHoop app screens">
+      </div>
+    </section>
+
+    <!-- Snapshot -->
+    <dl class="snapshot">
+      <div class="snapshot__item"><dt>Timeline</dt><dd>October 2026 - Present</dd></div>
+      <div class="snapshot__item"><dt>Team</dt><dd>1 Product Manager, 1 Product Designer (myself), 4 developers</dd></div>
+      <div class="snapshot__item"><dt>My role</dt><dd>Product Designer</dd></div>
+      <div class="snapshot__item"><dt>Platform</dt><dd>iOS</dd></div>
+      <div class="snapshot__item"><dt>Status</dt><dd>still in development and being iterated on.</dd></div>
+    </dl>
+
+    <!-- Why this app -->
+    <section class="case-section">
+      <h2 class="section-title">WHY THIS APP?</h2>
+      <div class="prose">
+        <p>This app is made by actual basketball players, 3 members of our team play it consistently and have done so for a while. That means that we are actual users of the app who faced the problem of not having any way of counting our shots while playing, tracking our progress, and also training consistently.</p>
+        <p>Additionally, we made desk research, interviews and surveys to players from different countries, different teams and different competing environments. What we learnt from all these, was the following:</p>
+      </div>
+      <div class="insights">
+        <article class="insight">
+          <p class="insight__number">01</p>
+          <h3 class="insight__title">Shooting is the most valued skill.</h3>
+          <p class="insight__body">Basketball involves many skills such as dribbling, passing or footwork, but the most valued one and that players want to improve the most is shooting.</p>
+        </article>
+        <article class="insight">
+          <p class="insight__number">02</p>
+          <h3 class="insight__title">Track their progress</h3>
+          <p class="insight__body">Most basketball players have no way of tracking their own progress, after training sessions they don't know whether they are getting better or not. This would be done by counting their shots, but there aren't many tools (unless you are a professional), to automatically count your shots.</p>
+        </article>
+        <article class="insight">
+          <p class="insight__number">03</p>
+          <h3 class="insight__title">Training consistency</h3>
+          <p class="insight__body">Consistency is considered key to improve any skill, and many players struggled with getting enough training during the week, specially if they don't play in a team, or have no friends pushing them to play.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Decisions -->
+    <section class="case-section">
+      <h2 class="section-title">DECISIONS &amp; THOUGHT PROCESS</h2>
+      <div class="decisions-lead decisions-lead--stacked">
+        <p class="prose">Many decisions are constantly made throughout the product design process, here I will show four of them, other decisions can be seen in the Figma file, in the “Decision Log” page.</p>
+        <a class="button" href="https://www.figma.com/design/EBAuIYXq8Rw0aHdgWhFp1G/WeBall%F0%9F%8F%80" target="_blank" rel="noopener">Open design file</a>
+      </div>
+
+      <div class="decisions">
+        <!-- 01 -->
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">01</p>
+            <h3 class="decision__title">The Shooting Ring</h3>
+            <p class="decision__statement">We use a Shooting Ring to encourage users to play towards their goals.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>How do we encourage our users to play towards their goals?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>A ring, a progress bar, arches, or a small ring in the upper left (similar to Apple Fitness).</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>Filling it up is the reward, and rings are the fitness goal convention on phone apps (Apple Fitness, Oura, Whoop, Bevel), so it feels familiar. It is weekly, because our users train outside team practice once or twice a week. It takes 50% of the home screen, so users see at a glance if they have trained enough this week. And it counts made shots, because a made shot requires you to train well and try your best (quality over quantity).</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>The small ring was too irrelevant, it did not catch the user’s attention. Minutes played and shots attempted were other options dropped, as they are just counting, no skill involved. The shots made was the simpler and better option in our case, it supports player improvement much better than shots attempted or minutes played.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot">
+              <div class="shot__frame crop-d1-before"><img src="assets/img/gohoop/d1-before.webp" alt="Early Summary screen with a small ring in the upper left" loading="lazy"></div>
+              <figcaption>An early mid-fi version with a small ring in the upper left, similar to Apple Fitness. It did not catch the user’s attention.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot__frame"><img src="assets/img/gohoop/d1-after.webp" alt="Final Summary screen with the large Shooting Ring" loading="lazy"></div>
+              <figcaption>The final ring: bold, weekly, counting made shots, and taking roughly 50% of the screen.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 02 -->
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">02</p>
+            <h3 class="decision__title">Start session button</h3>
+            <p class="decision__statement">The start session button is an individual button at the bottom right, separated from the tab view, in the accent colour, with an icon of a person playing basketball.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>How do users quickly spot and tap the button when they open the app on the court?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>An individual button at the bottom right, a tab in the tab bar, a card in Summary, or a button at the top right.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>The bottom right is perfect for thumb placement (Apple calls the bottom the most ergonomic place, and Reminders, Journal, Calendar puts its main action there). It is not a tab, because it does not change tabs (HIG: tabs are for navigation, not actions). The accent colour and the icon of a person playing basketball make it the main action, since we want users to open the app every time they are on a court and quickly be able to play.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>In the tab bar it was confusing, as it is not an actual tab. A card in Summary was not always visible and added no information. The top right had no reachability.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot">
+              <div class="shot__frame shot__frame--cover"><img src="assets/img/gohoop/d2-before.webp" alt="Lo-fi paper sketches of the start session button" loading="lazy"></div>
+              <figcaption>Some Lo-Fi sketches, the starting point before we compared four placements for the button.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot__frame"><img src="assets/img/gohoop/d2-after.webp" alt="Summary screen with the orange start session button at the bottom right" loading="lazy"></div>
+              <figcaption>The start session button sits at the bottom right in our accent colour, on Summary and Stats.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 03 -->
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">03</p>
+            <h3 class="decision__title">Court illustration</h3>
+            <p class="decision__statement">A top view illustration of a basketball court sits behind the Shooting Ring, aiming to create a habit cue for the user. The user opens the app, they see a basketball court, and consequently they think of playing.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>What goes behind the ring? How does the app become a cue to practice?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>Our top view court illustration, actual court images, or isometric court patterns.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>Talking about Habit Loops with my UX mentor Wais, I applied the habit loop cue to the court: opening the app makes users think of a basketball court, and consequently seeing a court makes them think of our app. The goal is to form the habit and connection of the app and a basketball court.<br>The top view illustration is the one we already use in the stats screens and session setup, so it is the most consistent with our design system and brand.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>Actual court images and isometric patterns were also courts, but they broke the consistency with our illustrations.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot">
+              <div class="shot__frame"><img src="assets/img/gohoop/d3-before.webp" alt="Session setup screen with the top view court illustration" loading="lazy"></div>
+              <figcaption>The top view court started as the illustration in our session setup.</figcaption>
+            </figure>
+            <figure class="shot">
+              <div class="shot__frame"><img src="assets/img/gohoop/d3-after.webp" alt="Summary screen with the court illustration behind the ring" loading="lazy"></div>
+              <figcaption>The same court, in a changed colour, sits behind the ring as a cue to go and play.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <!-- 04 -->
+        <article class="decision decision--tablet">
+          <div class="decision__text">
+            <p class="decision__number">04</p>
+            <h3 class="decision__title">Always-on display</h3>
+            <p class="decision__statement">During a session, GoHoop switches to an always-on display, inspired by the Always-On display on phones, that shows only what the player needs while preserving battery.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>How should the app look during a session, when it has to stay on screen but battery is a constraint?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>Keeping the full app on screen during the whole session, or an always-on display that only shows the essentials.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>My tech background helped me understand the battery requirement, and I could talk it through with the developers and turn it into a design decision. Players do not need to see much information while they play, so I took inspiration from the Always-On display on phones, which keeps information visible while preserving battery.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>Less information on screen during the session, which players do not need while they are playing.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot shot--landscape">
+              <div class="shot__frame"><img src="assets/img/gohoop/d4-before.webp" alt="GoHoop session screen with the camera view and session controls visible" loading="lazy"></div>
+              <figcaption>Session controls visible: the camera view with the stats, sound and shot-type controls, and the timer.</figcaption>
+            </figure>
+            <figure class="shot shot--landscape">
+              <div class="shot__frame"><img src="assets/img/gohoop/d4-after.webp" alt="GoHoop always-on display showing 24 of 50 shots made and the time" loading="lazy"></div>
+              <figcaption>Session controls hidden: the always-on display only shows the shots made out of attempts and the time, until you touch the screen. This shows during the session after 10 seconds of the player not touching the screen, when they are playing and not using the phone.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final design -->
+    <section class="case-section">
+      <h2 class="section-title">FINAL DESIGN</h2>
+      <div class="gallery">
+        <div class="gallery__row">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g1.webp" alt="Summary screen with a completed ring" loading="lazy"></div>
+            <figcaption>Completing the weekly goal fills the ring, the reward the Summary screen is built around.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g2.webp" alt="Summary screen with the ring past its goal" loading="lazy"></div>
+            <figcaption>Players who train more than planned can go past their goal, the ring keeps counting made shots.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g3.webp" alt="Calendar screen with a ring for each week" loading="lazy"></div>
+            <figcaption>The calendar shows each week of the month as its own ring, over the same court illustration.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g4.webp" alt="Stats screen for three pointers" loading="lazy"></div>
+            <figcaption>Stats break down each shot type, here three pointers, on our top view court.</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery__row">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g5.webp" alt="Session setup screen in the dark theme" loading="lazy"></div>
+            <figcaption>Starting a session switches the app to a full dark theme: we go from analysing to playing.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g6.webp" alt="Session summary with video and stats" loading="lazy"></div>
+            <figcaption>After each session you get the video with your shots traced, a line from your teammate, and your field goal and shot type stats.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g7.webp" alt="Highlights screen on black" loading="lazy"></div>
+            <figcaption>Highlights sit on black, the convention for video (YouTube, Netflix, Instagram, TikTok).</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/gohoop/g8.webp" alt="Weekly goal setting screen" loading="lazy"></div>
+            <figcaption>Users set their own weekly goal of made shots, which is what the ring fills up to.</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery__row gallery__row--wide">
+          <figure class="shot shot--wide">
+            <div class="shot__frame"><img src="assets/img/gohoop/wide-session.webp" alt="Landscape session screen filming the court" loading="lazy"></div>
+            <figcaption>During a session the phone films the court, tracks the player and counts every made shot. The end button is a glass destructive button, so it is not mistaken for record.</figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery__row gallery__row--wide">
+          <figure class="shot shot--wide">
+            <div class="shot__frame"><img src="assets/img/gohoop/wide-logo.webp" alt="GoHoop logo" loading="lazy"></div>
+            <figcaption>The logo uses only the lines of a ball and merges into it our most distinct element, the Shooting Ring.</figcaption>
+          </figure>
+          <figure class="shot shot--wide">
+            <div class="shot__frame"><img src="assets/img/gohoop/wide-palette.webp" alt="GoHoop colour palette" loading="lazy"></div>
+            <figcaption>Orange (#F46A25) is kept for what is ours (brand identity), like the ring and the start button, while the app UI uses iOS system colours.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section class="case-section">
+      <h2 class="section-title">OUTCOME</h2>
+      <p class="prose">GoHoop is still being developed and needs more work, but the initial testing is promising and we are really optimistic on the project’s future. Regularly user testing is helping us improve a lot both in design and in tech aspects. Our next goals are to publish to App Store and apply for Apple Entrepreneurship Program in Indonesia. As a basketball player myself, I am really excited with this app. I have been loving not only designing and developing it, but also using it as a user.</p>
+    </section>
+
+    <!-- What I learnt -->
+    <section class="case-section">
+      <h2 class="section-title">WHAT I LEARNT</h2>
+      <p class="prose">Testing many times with people from outside the team caught what I could not see myself. Keeping a Decision log changed how I work, writing down the options and the evidence made me separate what we know from what is only my judgement, and showed me which decisions still need testing. The goal is to keep working that way, user testing, iterating, and documenting every decision. Another aspect I really appreciated, was working hand in hand with the tech team, as that allowed the design to quickly adapt to any tech constraints we faced.</p>
+    </section>
+
+    <!-- Try GoHoop -->
+    <section class="case-section try">
+      <h2 class="section-title">TRY GOHOOP YOURSELF</h2>
+      <div class="try__row">
+        <div class="try__qr"><img src="assets/img/gohoop/testflight-qr.webp" alt="QR code to install GoHoop with TestFlight" loading="lazy"></div>
+        <div class="try__text">
+          <p>Scan the code with your iPhone camera to install GoHoop through TestFlight and try it yourself (iPhone only).</p>
+          <div class="try__buttons">
+            <a class="button" href="https://testflight.apple.com/join/Axr9cp3w" target="_blank" rel="noopener">Open in TestFlight</a>
+            <a class="button" href="https://www.figma.com/design/EBAuIYXq8Rw0aHdgWhFp1G/WeBall%F0%9F%8F%80" target="_blank" rel="noopener">Open design file</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <a class="next-project" href="sortla.html">
+      <div class="cover" aria-hidden="true"><img src="assets/img/gohoop/next-sortla.webp" alt="" loading="lazy"></div>
+      <p class="next-project__label">NEXT PROJECT</p>
+      <p class="next-project__title">SORTLA <img src="assets/icons/arrow-right.svg" width="48" height="48" alt=""></p>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__info">
+        <div class="footer__heading">
+          <p class="footer__title">Nil Camprubí Vilademunt</p>
+          <p class="footer__subtitle">UI/UX Designer Portfolio</p>
+        </div>
+        <ul class="contacts">
+          <li><img src="assets/icons/contact-mail.svg" width="24" height="24" alt=""><a href="mailto:nilcamprubi@icloud.com">nilcamprubi@icloud.com</a></li>
+          <li><img src="assets/icons/contact-phone.svg" width="24" height="24" alt=""><a href="tel:+34690718364">+34 690718364</a></li>
+          <li><img src="assets/icons/contact-linkedin.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.linkedin.com/in/nil-camprubi-vilademunt/" target="_blank" rel="noopener">Check my LinkedIn<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><img src="assets/icons/contact-instagram.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.instagram.com/nilcamprubi/" target="_blank" rel="noopener">Check my Instagram<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__enquiry">
+        <div class="footer__heading">
+          <p class="footer__title">Let’s work together!</p>
+          <p class="footer__subtitle">I am always open to hearing about new ideas and projects.</p>
+        </div>
+        <form class="enquiry" action="mailto:nilcamprubi@icloud.com" method="get" enctype="text/plain">
+          <label class="visually-hidden" for="message">Your message</label>
+          <input class="enquiry__input" id="message" name="body" type="text" placeholder="Write your message" autocomplete="off">
+        </form>
+      </div>
+    </footer>
+  </main>
+  <script src="i18n/common.js"></script>
+  <script src="i18n/gohoop.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

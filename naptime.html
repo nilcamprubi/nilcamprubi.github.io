@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naptime · Nil Camprubí Vilademunt</title>
+  <meta name="description" content="Naptime case study: an Apple Watch app that times your nap around your sleep cycles.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="project.css">
+  <link rel="preload" as="image" href="assets/img/naptime.webp">
+  <script>
+    // Pick the language before the first paint (same rule as i18n.js): saved choice,
+    // then the browser's languages, then English. Hide the page until it is translated.
+    (function () {
+      var l = null, d = document.documentElement;
+      try { l = localStorage.getItem("lang"); } catch (e) {}
+      if (["en", "ca", "es"].indexOf(l) === -1) {
+        l = "en";
+        var p = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+        for (var i = 0; i < p.length; i++) {
+          var c = String(p[i]).toLowerCase().split("-")[0];
+          if (c === "en" || c === "ca" || c === "es") { l = c; break; }
+        }
+      }
+      d.lang = l;
+      if (l !== "en") {
+        d.classList.add("i18n-pending");
+        setTimeout(function () { d.classList.remove("i18n-pending"); }, 3000);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Hero (Figma's hero still holds the Sortla image; the Naptime cover is used instead) -->
+  <header class="case-hero">
+    <div class="cover" aria-hidden="true"><img src="assets/img/naptime.webp" alt=""></div>
+
+    <div class="case-hero__bar">
+      <a class="back-link" href="index.html#projects">
+        <span class="back-link__icon"><img src="assets/icons/arrow-left.svg" width="8.5" height="14.5" alt=""></span>
+        <span>Back to portfolio</span>
+      </a>
+      <div class="lang-switch" data-i18n-skip>
+        <button class="lang" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language: English">
+          <span class="lang__label">ENG</span>
+          <img src="assets/icons/chevron.svg" width="12" height="11" alt="">
+        </button>
+        <ul class="lang-menu" id="lang-menu" role="menu" aria-label="Language">
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="ca" lang="ca"><span>Català</span><span class="lang-menu__code">CAT</span></button></li>
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="true" data-lang="en" lang="en"><span>English</span><span class="lang-menu__code">ENG</span></button></li>
+          <li role="none"><button type="button" role="menuitemradio" aria-checked="false" data-lang="es" lang="es"><span>Español</span><span class="lang-menu__code">ESP</span></button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="case-hero__title-block">
+      <h1 class="case-hero__title">NAPTIME</h1>
+      <p class="case-hero__tagline">AN APPLE WATCH APP THAT TIMES YOUR NAP AROUND YOUR SLEEP CYCLES</p>
+      <p class="case-hero__date">July 2026</p>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section class="intro">
+      <div class="intro__text">
+        <h2 class="section-title">WHAT IS NAPTIME?</h2>
+        <div class="prose">
+          <p>Naptime is a watchOS app designed by a team at the Apple Developer Academy, to help people nap without waking up “groggy”. You pick a nap, Power, Long or a Custom length, lie down and the watch takes care of the rest, waking you up with sound and haptics, only after you have gotten enough rest.</p>
+          <p>My role in this project is that of a Product Designer, taking care of the UX of the nap flow, the visual identity and the design system, from the colour palette to the iconography.</p>
+          <p>With Smart Nap on, the watch wakes you up inside a time window, at the moment your body is rested and in a light sleep stage. After every nap, Nap Insights shows how long you slept and whether the room was quiet enough.</p>
+        </div>
+      </div>
+      <div class="intro__image intro__image--contain">
+        <img src="assets/img/naptime/power.webp" alt="Naptime on Apple Watch: the Power Nap screen with a 20 to 35 minute window">
+      </div>
+    </section>
+
+    <!-- Snapshot -->
+    <dl class="snapshot">
+      <div class="snapshot__item"><dt>Timeline</dt><dd>2026</dd></div>
+      <div class="snapshot__item"><dt>Team</dt><dd>WatchDawgs, Apple Developer Academy</dd></div>
+      <div class="snapshot__item"><dt>My role</dt><dd>Product Designer</dd></div>
+      <div class="snapshot__item"><dt>Platform</dt><dd>watchOS, Smart Stack widgets, Live Activities</dd></div>
+      <div class="snapshot__item"><dt>Status</dt><dd>Available on TestFlight.</dd></div>
+    </dl>
+
+    <!-- Why Naptime -->
+    <section class="case-section">
+      <h2 class="section-title">WHY NAPTIME?</h2>
+      <div class="prose">
+        <p>A short nap can give a real energy boost, but most people time it with a regular alarm or just nap for an inappropriate amount of time, causing an effect known as sleep inertia.</p>
+        <p>We wanted the watch, which is already on the wrist while you sleep, to suggest the nap length and the wake-up moment for you. Looking into how naps and sleep cycles work, this is what shaped the app:</p>
+      </div>
+      <div class="insights">
+        <article class="insight">
+          <p class="insight__number">01</p>
+          <h3 class="insight__title">Nap length matters more than nap time.</h3>
+          <p class="insight__body">A quick nap of around 20 to 35 minutes refreshes you, and around 90 minutes lets you finish a full cycle. Lengths in between risk waking you up in deep sleep.</p>
+        </article>
+        <article class="insight">
+          <p class="insight__number">02</p>
+          <h3 class="insight__title">Waking up mid-cycle cancels the nap.</h3>
+          <p class="insight__body">The grogginess of waking from deep sleep can outweigh the rest you just got, so when the alarm rings matters as much as how long you sleep.</p>
+        </article>
+        <article class="insight">
+          <p class="insight__number">03</p>
+          <h3 class="insight__title">The screen itself can keep you awake.</h3>
+          <p class="insight__body">Bright blue and green light are linked to holding back melatonin, the hormone that makes you sleepy, so the last screen you see before napping should avoid them and be subtle.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Decisions -->
+    <section class="case-section">
+      <h2 class="section-title">DECISIONS &amp; THOUGHT PROCESS</h2>
+      <div class="decisions-lead">
+        <p class="prose">Many decisions are constantly made throughout the product design process, here I will show four of them, comparing the Mid-Fi wireframes with the final Hi-Fi screens.</p>
+        <a class="button" href="https://www.sketch.com/s/dd1b7b20-c8bb-4caa-8994-2e8146f7e60e" target="_blank" rel="noopener">Open design file</a>
+      </div>
+
+      <div class="decisions">
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">01</p>
+            <h3 class="decision__title">A calming purple, not blue</h3>
+            <p class="decision__statement">The interface uses a dark purple gradient, and turns fully black with a soft purple glow while you nap.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>What colour should a screen have when it is the last thing you see before falling asleep?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>The neutral greys and white of the Mid-Fi wireframes, a blue night theme, or a dark purple palette.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>Purple gives the coolness that calms the body without triggering wakefulness, since blue and green are a melatonin trap. It mixes the peacefulness of blue with the warmth of red, and it blends perfectly with dark UIs, which suit watchOS best.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>The familiar blue of most sleep apps, and the bright white screens of the Mid-Fi, which were clearer to annotate but far too bright for a dark room.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d1-before.webp" alt="Mid-Fi Power Nap screen in white and grey" loading="lazy"></div>
+              <figcaption>Mid-Fi: a bright white screen, good for testing the flow but not for a dark room.</figcaption>
+            </figure>
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/power.webp" alt="Hi-Fi Power Nap screen on a dark purple gradient" loading="lazy"></div>
+              <figcaption>Hi-Fi: a dark purple gradient, with the nap button as the only glowing element.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">02</p>
+            <h3 class="decision__title">A warning, not a wall</h3>
+            <p class="decision__statement">When you create a Custom Nap, the app explains below the picker if that length could wake you mid-cycle, or if it fits full cycles.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>How do we stop people from setting a nap length that will leave them groggy, without taking the choice away from them?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>Accepting any length silently, blocking the lengths that risk sleep inertia, or explaining the consequence right below the duration.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>Silence lets people find out the hard way, and blocking a length felt patronising, since some people know their own sleep. A short message keeps the decision theirs. In the Hi-Fi the rotary dial in minutes became hours and minutes pickers, and the message gained a warning or a check icon so it reads at a glance.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>The single rotary dial of the Mid-Fi, and a stricter flow that would have stopped bad naps altogether.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d2-before.webp" alt="Mid-Fi duration dial with a plain text warning" loading="lazy"></div>
+              <figcaption>Mid-Fi: one rotary dial counting minutes, with the warning as plain text.</figcaption>
+            </figure>
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d2-after.webp" alt="Hi-Fi New Nap screen with hours and minutes pickers" loading="lazy"></div>
+              <figcaption>Hi-Fi: hours and minutes pickers, and an icon that tells a risky nap from a good one.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">03</p>
+            <h3 class="decision__title">Smart Nap wakes you inside a window</h3>
+            <p class="decision__statement">With Smart Nap on, nap lengths become ranges, like 20′ to 35′, and the watch wakes you at the best moment inside them.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>How do we wake people at the right moment, when nobody knows in advance when they will reach a light sleep stage?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>A fixed alarm, a fixed alarm with snooze, or a dynamic window that can stretch the nap by a set amount of Added Time.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>A dynamic window wakes you once your body is rested and in a light stage, while Added Time keeps it within your time constraints. In the Hi-Fi a sparkle icon marks Smart Nap in the settings and next to every range it drives, so people understand why their nap has no exact end time.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>An exact wake-up time, which is easier to plan around than a range.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d3-before.webp" alt="Mid-Fi Smart Features screen in greyscale" loading="lazy"></div>
+              <figcaption>Mid-Fi: the Smart Nap setting with Added Time, still in greyscale.</figcaption>
+            </figure>
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d3-after.webp" alt="Hi-Fi Smart Features screen with the sparkle icon" loading="lazy"></div>
+              <figcaption>Hi-Fi: the same setting, now marked with the sparkle used next to every smart range.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="decision">
+          <div class="decision__text">
+            <p class="decision__number">04</p>
+            <h3 class="decision__title">The room can change while you nap</h3>
+            <p class="decision__statement">Instead of relying on an Environment Check before napping, the watch keeps measuring the environment during the whole nap and reports it in Nap Insights afterwards.</p>
+            <dl class="decision__fields">
+              <div class="decision__field"><dt>QUESTION</dt><dd>Can a check before the nap tell us whether the environment was actually good for resting?</dd></div>
+              <div class="decision__field"><dt>OPTIONS</dt><dd>An Environment Check with light and noise levels right before the nap, or measuring the environment during the whole nap and showing the result in Nap Insights after it.</dd></div>
+              <div class="decision__field"><dt>WHY THIS ONE</dt><dd>The environment can change while you sleep: a quiet room can suddenly fill with sound, or someone can switch the lights on halfway through the nap. A check at the start only describes the first minute, so we cannot rely on it once you are asleep. Measuring during the whole nap and giving the result in Nap Insights afterwards tells people what really happened, so they can understand why a nap felt good or bad and choose a better place next time.</dd></div>
+              <div class="decision__field"><dt>WHAT I GAVE UP</dt><dd>Warning people about a noisy or bright room before they lie down, and the extra screen that came with it.</dd></div>
+            </dl>
+          </div>
+          <div class="decision__visuals">
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d4-before.webp" alt="Mid-Fi Environment Check screen" loading="lazy"></div>
+              <figcaption>Mid-Fi: an Environment Check with light and noise, done only before napping.</figcaption>
+            </figure>
+            <figure class="shot shot--watch">
+              <div class="shot__frame"><img src="assets/img/naptime/d4-after.webp" alt="Hi-Fi Nap Insights screen with a Good sound rating" loading="lazy"></div>
+              <figcaption>Hi-Fi: the environment measured during the whole nap, then rated in Nap Insights.</figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Final design -->
+    <section class="case-section">
+      <h2 class="section-title">FINAL DESIGN</h2>
+      <div class="gallery">
+        <div class="gallery__row gallery__row--watch">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/power.webp" alt="Power Nap screen" loading="lazy"></div>
+            <figcaption>Power Nap with Smart Nap on: a 20′ to 35′ window for a quick energy boost.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-long.webp" alt="Long Nap screen" loading="lazy"></div>
+            <figcaption>Long Nap: 90′ for a full recovery.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-custom.webp" alt="Custom Nap screen" loading="lazy"></div>
+            <figcaption>Your own Custom Nap, editable from the pencil button.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery__row gallery__row--watch">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-create.webp" alt="New Nap screen with duration pickers" loading="lazy"></div>
+            <figcaption>Creating a nap: this length fits two full sleep cycles.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-napping.webp" alt="Black screen with a purple glow" loading="lazy"></div>
+            <figcaption>While you nap, the screen stays black with a slow purple glow.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-tap.webp" alt="Time left and End Nap button" loading="lazy"></div>
+            <figcaption>A tap shows the time left and the End Nap button.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery__row gallery__row--watch">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-alarm.webp" alt="Alarm screen with a STOP button" loading="lazy"></div>
+            <figcaption>The alarm, with one big STOP button.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-summary.webp" alt="Nap Insights screen" loading="lazy"></div>
+            <figcaption>Nap Insights: when you slept and how restorative it was.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-analytics.webp" alt="Weekly analytics screen" loading="lazy"></div>
+            <figcaption>Weekly analytics with your total nap time.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery__row gallery__row--watch">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-widget.webp" alt="Smart Stack widget on the watch face" loading="lazy"></div>
+            <figcaption>A Smart Stack widget suggesting a Long Nap from the watch face.</figcaption>
+          </figure>
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/g-live.webp" alt="Live Activity with a countdown" loading="lazy"></div>
+            <figcaption>A Live Activity with the countdown and a stop button.</figcaption>
+          </figure>
+        </div>
+        <div class="gallery__row gallery__row--center">
+          <figure class="shot">
+            <div class="shot__frame"><img src="assets/img/naptime/ds-colours.webp" alt="Naptime colour tokens" loading="lazy"></div>
+            <figcaption>The colour tokens, and why purple: calm without triggering wakefulness.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Outcome -->
+    <section class="case-section">
+      <h2 class="section-title">OUTCOME</h2>
+      <p class="prose">Naptime is a simple yet powerful app, following all watchOS Human Interface Guidelines and leveraging all the advantages of operating on an Apple Watch. It is minimal and used with as little interactions as possible, as all watchOS apps should. Additionally, it also extends beyond the app, with Complications, Smart Stack widgets and a Live Activity to start or stop a nap from the watch face, all built on a small design system of colours, typography and SF Symbols.</p>
+    </section>
+
+    <!-- What I learnt -->
+    <section class="case-section">
+      <h2 class="section-title">WHAT I LEARNT</h2>
+      <p class="prose">Designing for someone who is about to fall asleep turned every choice upside down: the best screen while napping is almost no screen at all, just black with a soft glow, and colour became a functional decision rather than a brand one. On a watch every extra tap or warning costs more than on a phone, so I learnt to cut steps, like the environment check, and move information to the moment it is actually useful.</p>
+    </section>
+
+    <!-- Explore Naptime -->
+    <section class="case-section try">
+      <h2 class="section-title">EXPLORE NAPTIME</h2>
+      <div class="try__row">
+        <div class="try__text">
+          <p>The whole process lives in the Sketch file, from the Mid-Fi wireframes to the final screens, widgets and design system.</p>
+          <div class="try__buttons">
+            <a class="button" href="https://www.sketch.com/s/dd1b7b20-c8bb-4caa-8994-2e8146f7e60e" target="_blank" rel="noopener">See the Sketch file</a>
+          </div>
+          <a class="text-link" href="https://www.sketch.com/s/dd1b7b20-c8bb-4caa-8994-2e8146f7e60e" target="_blank" rel="noopener">sketch.com/s/dd1b7b20-c8bb-4caa-8994-2e8146f7e60e</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Next project -->
+    <a class="next-project" href="gohoop.html">
+      <div class="cover" aria-hidden="true"><img src="assets/img/gohoop.webp" alt="" loading="lazy"></div>
+      <p class="next-project__label">NEXT PROJECT</p>
+      <p class="next-project__title">GOHOOP <img src="assets/icons/arrow-right.svg" width="48" height="48" alt=""></p>
+    </a>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer__info">
+        <div class="footer__heading">
+          <p class="footer__title">Nil Camprubí Vilademunt</p>
+          <p class="footer__subtitle">UI/UX Designer Portfolio</p>
+        </div>
+        <ul class="contacts">
+          <li><img src="assets/icons/contact-mail.svg" width="24" height="24" alt=""><a href="mailto:nilcamprubi@icloud.com">nilcamprubi@icloud.com</a></li>
+          <li><img src="assets/icons/contact-phone.svg" width="24" height="24" alt=""><a href="tel:+34690718364">+34 690718364</a></li>
+          <li><img src="assets/icons/contact-linkedin.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.linkedin.com/in/nil-camprubi-vilademunt/" target="_blank" rel="noopener">Check my LinkedIn<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+          <li><img src="assets/icons/contact-instagram.svg" width="24" height="24" alt=""><a class="ext-link" href="https://www.instagram.com/nilcamprubi/" target="_blank" rel="noopener">Check my Instagram<svg class="ext-icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.5 1.5h4v4M12.5 1.5 6.5 7.5M11 8.5v3a1 1 0 0 1-1 1H2.5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        </ul>
+      </div>
+
+      <div class="footer__enquiry">
+        <div class="footer__heading">
+          <p class="footer__title">Let’s work together!</p>
+          <p class="footer__subtitle">I am always open to hearing about new ideas and projects.</p>
+        </div>
+        <form class="enquiry" action="mailto:nilcamprubi@icloud.com" method="get" enctype="text/plain">
+          <label class="visually-hidden" for="message">Your message</label>
+          <input class="enquiry__input" id="message" name="body" type="text" placeholder="Write your message" autocomplete="off">
+        </form>
+      </div>
+    </footer>
+  </main>
+  <script src="i18n/common.js"></script>
+  <script src="i18n/naptime.js"></script>
+  <script src="i18n.js"></script>
+</body>
+</html>

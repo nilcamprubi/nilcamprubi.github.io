@@ -1,0 +1,712 @@
+/* ==========================================================================
+   Tokens (from the Figma variables)
+   ========================================================================== */
+:root {
+  --background-base: #0a0a0a;
+  --background-surface: #252525;
+  --text-primary: #ffffff;
+  --text-secondary: #e0e0e0;
+  --border-default: #ffffff;
+  --border-subtle: #e0e0e0;
+
+  --font: "Oswald", "Arial Narrow", sans-serif;
+
+  /* Motion */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);   /* fast start, long soft landing */
+  --duration: 700ms;
+
+  /* 1 design pixel on a 1512px-wide frame, capped at 1px */
+  --u: calc(min(100vw, 1512px) / 1512);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--background-base);
+  color: var(--text-primary);
+  font-family: var(--font);
+  font-weight: 300;
+  line-height: normal;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: inherit; }
+ul { list-style: none; }
+img { display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+
+a:focus-visible,
+button:focus-visible,
+.panel:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 4px;
+}
+.panel:focus-visible { outline-offset: -6px; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Hero
+   ========================================================================== */
+.hero {
+  position: relative;
+  height: calc(804 * var(--u));
+}
+
+/* Language switcher: the CAT / ENG / ESP button opens a small menu (i18n.js) */
+.i18n-pending body { visibility: hidden; }
+
+.lang-switch {
+  position: absolute;
+  top: 38px;
+  right: calc(77 * var(--u));
+  z-index: 5;
+}
+.lang {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  font-size: 20px;
+  font-weight: 300;
+  transition: opacity 0.2s ease;
+}
+.lang:hover { opacity: 0.7; }
+.lang img { transition: transform 0.25s var(--ease); }
+.lang-switch.is-open .lang img { transform: rotate(180deg); }
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  min-width: 168px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--background-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-6px);
+  transform-origin: top right;
+  transition: opacity 0.18s ease, transform 0.25s var(--ease), visibility 0s linear 0.25s;
+}
+.lang-switch.is-open .lang-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 0.18s ease, transform 0.25s var(--ease), visibility 0s;
+}
+.lang-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--text-secondary);
+  text-align: left;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.lang-menu button:hover,
+.lang-menu button:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+  outline: none;
+}
+.lang-menu button[aria-checked="true"] { color: var(--text-primary); }
+.lang-menu button[aria-checked="true"] span:first-child {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+.lang-menu__code {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  opacity: 0.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lang-menu, .lang-switch.is-open .lang-menu, .lang img { transition: none; }
+}
+.lang__label {
+  text-decoration: underline;
+  text-underline-position: from-font;
+}
+
+/* Name block: everything in em so the counter fillers stay locked to the letters */
+.hero__name {
+  position: absolute;
+  left: calc(72 * var(--u));
+  top: calc(424 * var(--u));
+  width: calc(660em / 128);
+  height: calc(390em / 128);
+  font-size: calc(128 * var(--u));
+  font-weight: 700;
+  line-height: calc(130em / 128);
+}
+.hero__line {
+  position: absolute;
+  white-space: nowrap;
+}
+.hero__line--1 { top: 0;                    left: 0; }
+.hero__line--2 { top: calc(130em / 128);    left: calc(1em / 128); }
+.hero__line--3 { top: calc(260em / 128);    left: calc(4em / 128); }
+
+.filler {
+  position: absolute;
+  left:   calc(var(--x) * 1em / 128);
+  top:    calc(var(--y) * 1em / 128);
+  width:  calc(var(--w) * 1em / 128);
+  height: calc(var(--h) * 1em / 128);
+  background: var(--text-primary);
+}
+
+.hero__role {
+  position: absolute;
+  right: calc(76 * var(--u));
+  top: calc(696 * var(--u));
+  font-size: calc(96 * var(--u));
+  font-weight: 200;
+  line-height: calc(130 * var(--u));
+  white-space: nowrap;
+}
+
+/* Fade the hero type in once Oswald has loaded (no flash of the fallback font) */
+.hero__name,
+.hero__role { transition: opacity 0.6s ease; }
+.fonts-loading .hero__name,
+.fonts-loading .hero__role { opacity: 0; }
+
+/* Content sits above the hero so its top border covers the bottom of the type */
+.content {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Horizontal accordion (shared)
+   Only flex-grow animates the panel; the content layers only fade/slide
+   (opacity + transform), so nothing re-wraps or re-lays out mid-animation.
+   ========================================================================== */
+.accordion {
+  container-type: inline-size;
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+}
+
+.panel {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  transition: flex-grow var(--duration) var(--ease);
+}
+.panel + .panel { border-left: 4px solid var(--border-default); }
+.panel.is-open { flex-grow: 1; }
+.panel:not(.is-open) { cursor: pointer; }
+
+/* Collapsed layer */
+.panel__compact {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  /* closing: wait until the panel is almost narrow, then fade the label back in */
+  transition: opacity 350ms ease 260ms;
+}
+.panel.is-open .panel__compact {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 160ms ease;
+}
+
+/* Open layer: laid out at the final open width, revealed by the panel's overflow */
+.panel__full {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  /* final open width: row width minus the two collapsed panels (their borders are inside them) */
+  width: calc(100cqw - 2 * var(--collapsed));
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+  pointer-events: none;
+  /* closing: fade out fast, reset the offset once invisible */
+  transition: opacity 160ms ease, transform 0s linear 200ms;
+}
+.panel + .panel > .panel__full { width: calc(100cqw - 2 * var(--collapsed) - 4px); }
+.panel.is-open .panel__full {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  transition:
+    opacity 450ms ease 140ms,
+    transform var(--duration) var(--ease) 80ms;
+}
+
+/* ==========================================================================
+   About row (About · Skills · Tools)
+   ========================================================================== */
+.about-row {
+  --collapsed: 200px;
+  height: 568px;
+  background: var(--background-base);
+  border-top: 10px solid var(--border-default);
+  border-bottom: 10px solid var(--border-default);
+}
+
+.about-row .panel { flex: 0 0 200px; }
+.about-row .panel.is-open { flex-grow: 1; }
+
+.about-row .panel__compact {
+  gap: 32px;
+  padding: 40px 28px;
+}
+.about-row .panel__full {
+  gap: 48px;
+  padding: 64px 80px;
+}
+
+.compact-title {
+  font-size: 32px;
+  font-weight: 700;
+}
+/* "Habilidades" / "Herramientas" are wider than a collapsed 200px panel at 32px */
+.about-row .skills .compact-title:lang(es),
+.about-row .tools .compact-title:lang(es) { font-size: 25px; }
+.full-title {
+  font-size: 64px;
+  font-weight: 700;
+}
+
+/* About */
+.about-row .about__full { padding: 35px 80px; gap: 16px; }
+.about__full { justify-content: space-between; }
+.about__top {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.about__title {
+  font-size: 64px;
+  font-weight: 400;
+}
+.about__text {
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.about__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.about__links {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.about__email,
+.about__location {
+  font-size: 20px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.about__links a { transition: opacity 0.2s ease; }
+.about__links a:hover { opacity: 0.7; }
+
+/* Skills */
+.skills__list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 18px;
+  color: var(--text-secondary);
+}
+/* Open state fits three rows (as in Figma); further skills flow into a second column */
+.skills__list--full {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  justify-content: start;
+  gap: 24px 96px;
+  font-size: 40px;
+  color: var(--text-primary);
+}
+
+/* Tools */
+.tools__list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+.tools__list--full {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 40px 64px;
+}
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 40px;
+  white-space: nowrap;
+}
+
+/* Tool app icons (official icons from each app's App Store listing), all with the
+   same iOS-style corner radius: 40px collapsed, 48px open, as in Figma. */
+.tool-logo {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 22.5%;
+  object-fit: cover;
+}
+.tools__list--full .tool-logo { width: 48px; height: 48px; }
+
+/* ==========================================================================
+   My Projects heading
+   ========================================================================== */
+.projects-heading {
+  height: 194px;
+  padding: 28px 80px 0;
+  background: var(--background-base);
+}
+.projects-heading h2 {
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 130px;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Projects row (GoHoop · Sortla · Naptime)
+   ========================================================================== */
+.projects-row {
+  --collapsed: 220px;
+  height: 560px;
+  background: var(--background-surface);
+  border-top: 4px solid var(--border-default);
+  border-bottom: 10px solid var(--border-default);
+}
+
+.project { flex: 0 0 220px; }
+.project.is-open { flex-grow: 1; }
+
+.project__bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.project__bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+.project__bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  transition: background-color var(--duration) var(--ease);
+}
+.project.is-open .project__bg::after { background: rgba(0, 0, 0, 0.6); }
+
+/* Naptime crop: Figma's zoom and vertical position for each state, but the
+   square artwork keeps its 1:1 shape (Figma's own crop squashed it ~15%).
+   naptime.webp is the icon's purple square only (no transparent margin or
+   shadow), so these values are Figma's adjusted to that crop. Collapsed, it
+   bleeds 1% past the top and bottom so the purple always reaches the edges.
+   Centred horizontally, so it stays centred while the panel grows. */
+.project--naptime .project__bg img {
+  inset: auto;
+  top: -1%;
+  left: 50%;
+  height: 102%;
+  width: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transform: translateX(-50%);
+  transition:
+    top var(--duration) var(--ease),
+    height var(--duration) var(--ease);
+}
+.project--naptime.is-open .project__bg img {
+  top: -54.84%;
+  height: 228.73%;
+}
+
+.project .panel__compact {
+  align-items: center;
+  justify-content: center;
+  padding: 40px 28px;
+}
+.project__compact-title {
+  width: 100%;
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-align: center;
+}
+.project--naptime .project__compact-title { text-shadow: 0 0 8px rgba(0, 0, 0, 0.6); }
+
+.project__full {
+  justify-content: center;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 64px 80px;
+}
+.project__title {
+  font-size: 96px;
+  font-weight: 400;
+  line-height: 1.1;
+}
+.project__desc {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   Button
+   ========================================================================== */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
+  border-radius: 32px;
+  background: var(--text-primary);
+  color: var(--background-base);
+  font-size: 24px;
+  font-weight: 300;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, transform 0.25s var(--ease);
+}
+.button:hover { background: var(--text-secondary); }
+.button:active { transform: scale(0.97); }
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+.footer {
+  display: flex;
+  padding: 96px 80px;
+  background: var(--background-base);
+}
+
+.footer__info,
+.footer__enquiry {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.footer__info { gap: 12px; }
+
+.footer__title {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.footer__subtitle {
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text-secondary);
+}
+
+.contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 40px;
+}
+.contacts li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 20px;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.contacts a { transition: color 0.2s ease; }
+.contacts a:hover { color: var(--text-primary); }
+/* Links that open in a new tab carry a small arrow-out-of-box icon */
+.ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.ext-icon { flex: none; }
+
+.footer__enquiry {
+  justify-content: center;
+  gap: 32px;
+  padding-left: 64px;
+  border-left: 2px solid var(--border-default);
+}
+
+.enquiry__input {
+  width: 560px;
+  max-width: 100%;
+  height: 64px;
+  padding: 0 28px;
+  border: 4px solid var(--border-subtle);
+  border-radius: 32px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font);
+  font-size: 20px;
+  font-weight: 300;
+  transition: border-color 0.2s ease;
+}
+.enquiry__input:hover,
+.enquiry__input:focus { border-color: var(--text-primary); }
+.enquiry__input:focus-visible { outline: none; }
+.enquiry__input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ==========================================================================
+   Medium screens: tighten the fixed paddings
+   ========================================================================== */
+@media (max-width: 1200px) {
+  .about-row .panel__full,
+  .project__full { padding: 48px; }
+  .about__text { font-size: 24px; }
+  .projects-heading { padding-inline: 48px; }
+  .footer { padding: 80px 48px; }
+}
+
+/* ==========================================================================
+   Small screens: stack everything; every panel is open, no animation
+   ========================================================================== */
+@media (max-width: 900px) {
+  .hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 120px 20px 0;
+  }
+  .lang-switch { top: 24px; right: 20px; }
+
+  .hero__name {
+    position: relative;
+    left: auto; top: auto;
+    font-size: calc((100vw - 40px) / 5.2);
+  }
+  .hero__role {
+    position: relative;
+    right: auto; top: auto;
+    align-self: flex-end;
+    margin-top: 16px;
+    margin-bottom: -0.2em;
+    font-size: 12vw;
+    line-height: 1.35;
+  }
+
+  .accordion { flex-direction: column; height: auto; }
+  .panel,
+  .about-row .panel,
+  .project { flex: 0 0 auto; cursor: default; transition: none; }
+  .panel + .panel { border-left: 0; border-top: 4px solid var(--border-default); }
+
+  .panel__compact { display: none; }
+  .panel__full,
+  .panel.is-open .panel__full {
+    position: relative;
+    width: auto;
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+    transition: none;
+  }
+  .about-row .panel__full,
+  .project__full { padding: 40px 20px; gap: 32px; }
+  .about__full { gap: 40px; }
+
+  .full-title,
+  .about__title { font-size: 44px; }
+  .about__text { font-size: 20px; }
+  .about__footer { flex-wrap: wrap; }
+  .skills__list--full { display: flex; font-size: 28px; gap: 16px; }
+  .tool { font-size: 28px; }
+  .tools__list--full { gap: 24px 40px; }
+
+  .projects-heading { height: auto; padding: 32px 20px 40px; }
+  .projects-heading h2 { font-size: min(56px, 13vw); line-height: 1.2; }
+
+  .project__full { min-height: 420px; gap: 24px; }
+  .project__title { font-size: 56px; }
+  .project__desc { font-size: 20px; }
+  /* Figma's Naptime crop is tuned for the wide desktop panel; on phones use a plain cover crop */
+  .project--naptime .project__bg img,
+  .project--naptime.is-open .project__bg img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    transform: none;
+    object-fit: cover;
+    transition: none;
+  }
+  .project .project__bg::after { background: rgba(0, 0, 0, 0.6); }
+
+  .footer { flex-direction: column; gap: 48px; padding: 64px 20px; }
+  .footer__title { font-size: 32px; }
+  .footer__subtitle { font-size: 20px; }
+  .contacts li { white-space: normal; }
+  .footer__enquiry {
+    padding-left: 0;
+    padding-top: 48px;
+    border-left: 0;
+    border-top: 2px solid var(--border-default);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
