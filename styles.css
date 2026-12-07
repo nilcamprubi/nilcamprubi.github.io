@@ -71,9 +71,17 @@ input:focus-visible {
 /* ==========================================================================
    Hero
    ========================================================================== */
+/* The hero fills the first screen: the stripe under the name is the bottom edge of
+   what visitors see before scrolling. svh = the height with the browser's toolbars
+   showing, so the stripe is never hidden behind them. The name and the role are
+   measured from the bottom (as in Figma: 804 tall, name box ends 10 below the stripe,
+   role sits right above the name), so they stay on the stripe at any window height.
+   min-height keeps room for the language switcher on very short windows. */
 .hero {
   position: relative;
-  height: calc(804 * var(--u));
+  height: 100vh;
+  height: 100svh;
+  min-height: calc(560 * var(--u));
 }
 
 /* Language switcher: the CAT / ENG / ESP button opens a small menu (i18n.js) */
@@ -165,7 +173,7 @@ input:focus-visible {
 .hero__name {
   position: absolute;
   left: calc(72 * var(--u));
-  top: calc(424 * var(--u));
+  bottom: calc(-10 * var(--u));
   width: calc(660em / 128);
   height: calc(390em / 128);
   font-size: calc(128 * var(--u));
@@ -204,7 +212,7 @@ input:focus-visible {
 .hero__role {
   position: absolute;
   left: calc(72 * var(--u));
-  top: calc(294 * var(--u));
+  bottom: calc(380 * var(--u));
   font-size: calc(96 * var(--u));
   font-weight: 200;
   line-height: calc(130 * var(--u));
@@ -636,15 +644,17 @@ input:focus-visible {
 @media (max-width: 900px) {
   .hero {
     height: auto;
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
+    justify-content: flex-end;
     padding: 120px 20px 0;
   }
   .lang-switch { top: 24px; right: 20px; }
 
   .hero__name {
     position: relative;
-    left: auto; top: auto;
+    left: auto; top: auto; bottom: auto;
     font-size: calc((100vw - 40px) / 5.2);
     /* end the block 3/128 em above the last baseline, as on desktop (804 vs 807),
        so the stripe meets the bottom of VILADEMUNT instead of leaving a gap */
@@ -652,7 +662,7 @@ input:focus-visible {
   }
   .hero__role {
     position: relative;
-    left: auto; top: auto;
+    left: auto; top: auto; bottom: auto;
     order: -1;
     align-self: flex-start;
     margin-bottom: 8px;
