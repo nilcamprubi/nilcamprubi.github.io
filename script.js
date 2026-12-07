@@ -73,30 +73,41 @@ const hero = document.querySelector(".hero");
 if (hero) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let heroFrame = 0;
-  const PHONE_HEADER = 64; // --mh in styles.css
+  const PHONE_HEADER = 76; // --mh in styles.css
+  const STRIPE_PINNED = 4; // the stripe thins from 10 to 4 as the header collapses
   const updateHero = () => {
     heroFrame = 0;
     let travel;
     if (mobile.matches) {
-      // Phone header: the name goes on one line (11.675 em wide, as in Figma) between
-      // the 20px margin and the language switcher, at most 24px. Its cap height is
-      // 0.81 em, so centring it in the 64px header puts the baseline 0.405 em below
-      // the middle. Everything is passed as plain px numbers for the CSS to use.
+      // Phone header: the name on one line (11.675 em wide, as in Figma) between the
+      // 20px margin and the language switcher, at most 24px, with "UI/UX Designer"
+      // under it at the same size, 1.25 em lower. Cap height is 0.81 em, and the two
+      // lines are centred in the header. All values are offsets from the stripe's top
+      // and passed as plain px numbers for the CSS to use.
       const vw = window.innerWidth; // same as 100vw in CSS
       const big = (vw - 40) / 5.2;
       const lang = hero.querySelector(".lang-switch");
       const room = vw - 40 - (lang ? lang.offsetWidth : 70) - 16;
       const small = Math.min(24, room / 11.675);
+      const blockTop = (PHONE_HEADER - 2.06 * small) / 2;
+      const nameBase = blockTop + 0.81 * small - PHONE_HEADER;
+      const roleBase = nameBase + 1.25 * small;
       const h = hero.offsetHeight;
+      const stripeTop = h - 10;
+      const role = hero.querySelector(".hero__role");
+      const roleNow = role.offsetTop + role.offsetHeight - stripeTop; // its baseline (trimmed box)
+      const roleSize = parseFloat(getComputedStyle(role).fontSize);
       hero.style.setProperty("--mF", big.toFixed(3));
       hero.style.setProperty("--mc", small.toFixed(3));
       hero.style.setProperty("--ms", (small / big).toFixed(5));
-      hero.style.setProperty("--mh0", (-PHONE_HEADER / 2 + 0.405 * small).toFixed(3));
+      hero.style.setProperty("--mh0", nameBase.toFixed(3));
+      hero.style.setProperty("--mrdy", (roleBase - roleNow).toFixed(3));
+      hero.style.setProperty("--mrs", (small / roleSize).toFixed(5));
       hero.style.setProperty("--hero-px", h);
-      travel = h - (PHONE_HEADER + 10);
+      travel = h - (PHONE_HEADER + STRIPE_PINNED);
     } else {
       const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
-      travel = hero.offsetHeight - (156 * u + 10);
+      travel = hero.offsetHeight - (156 * u + STRIPE_PINNED);
     }
     let p = travel > 0 ? Math.min(Math.max(window.scrollY / travel, 0), 1) : 1;
     if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;

@@ -86,17 +86,19 @@ input:focus-visible {
   --header: calc(156 * var(--u));
   --hero-h: max(100svh, calc(560 * var(--u) + 10px));
   position: sticky;
-  top: calc(var(--header) + 10px - var(--hero-h));
+  top: calc(var(--header) + 4px - var(--hero-h));
   z-index: 2;
   height: var(--hero-h);
   background: var(--background-base);
 }
-/* The white stripe under the name; it stays under the header when it is pinned */
+/* The white stripe under the name; it thins from 10 to 4 as the hero collapses and
+   stays under the header when it is pinned. Its top edge moves down 6px on the way,
+   so everything placed from it (name, role) adds 6px * --p to its travel. */
 .hero::after {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: 10px;
+  height: calc(10px - 6px * var(--p));
   background: var(--border-default);
 }
 
@@ -221,7 +223,7 @@ input:focus-visible {
 .filler {
   transform-origin: calc((var(--lx) - var(--x)) * 1em / 128) calc((var(--by) - var(--y)) * 1em / 128);
   transform:
-    translate(calc(var(--dx) * var(--u) * var(--p)), calc(var(--dy) * var(--u) * var(--p)))
+    translate(calc(var(--dx) * var(--u) * var(--p)), calc((var(--dy) * var(--u) + 6px) * var(--p)))
     scale(calc(1 - 0.6875 * var(--p)));
 }
 
@@ -258,7 +260,7 @@ input:focus-visible {
   white-space: nowrap;
   transform-origin: 0 calc(108 * var(--u));
   transform:
-    translate(calc(508 * var(--u) * var(--p)), calc(349 * var(--u) * var(--p)))
+    translate(calc(508 * var(--u) * var(--p)), calc((349 * var(--u) + 6px) * var(--p)))
     scale(calc(1 - 0.58333 * var(--p)));
 }
 @supports (text-box: trim-both cap alphabetic) {
@@ -695,14 +697,15 @@ input:focus-visible {
    Small screens: stack everything; every panel is open, no animation
    ========================================================================== */
 @media (max-width: 900px) {
-  /* Phones: the same collapse into a 64px header, with the name on one line next to
-     the language switcher. Sizes depend on the phone's width, so script.js measures
-     them and sets, as plain px numbers: --mF (big name size), --mc (header name size,
-     --ms = mc / mF), --mh0 (the header baseline's offset from the stripe) and
-     --hero-px (the hero's height, for the sticky offset). */
+  /* Phones: the same collapse into a 76px header: the name on one line next to the
+     language switcher, "UI/UX Designer" under it at the same size (ExtraLight), as in
+     the desktop header. Sizes depend on the phone's width, so script.js measures them
+     and sets, as plain px numbers: --mF (big name size), --mc (header text size,
+     --ms = mc / mF), --mh0 (the name's header baseline, from the stripe), --mrdy and
+     --mrs (the role's travel and scale) and --hero-px (the hero's height). */
   .hero {
-    --mh: 64px;
-    top: calc(var(--mh) + 10px - var(--hero-px, 9999) * 1px);
+    --mh: 76px;
+    top: calc(var(--mh) + 4px - var(--hero-px, 9999) * 1px);
     height: auto;
     min-height: 100svh;
     display: flex;
@@ -725,13 +728,14 @@ input:focus-visible {
   .hero__line,
   .filler {
     transform:
-      translate(calc(var(--mdx) * 1px * var(--p)), calc(var(--mdy) * 1px * var(--p)))
+      translate(calc(var(--mdx) * 1px * var(--p)), calc((var(--mdy) * 1px + 6px) * var(--p)))
       scale(calc(1 - (1 - var(--ms, 1)) * var(--p)));
   }
-  /* No room for the role in the phone header: it scrolls away and fades out */
   .hero__role {
-    transform: none;
-    filter: opacity(calc(1 - 2 * var(--p))); /* not opacity: that one has a fade-in transition */
+    transform-origin: 0 100%;
+    transform:
+      translateY(calc((var(--mrdy, 0) * 1px + 6px) * var(--p)))
+      scale(calc(1 - (1 - var(--mrs, 1)) * var(--p)));
   }
 
   .hero__name {
@@ -750,7 +754,11 @@ input:focus-visible {
     margin-bottom: 8px;
     font-size: 12vw;
     line-height: 1.35;
-    text-box: normal;
+  }
+  /* Trimmed to cap height → baseline (so its baseline is its box bottom, which the
+     script can measure); the margin keeps the same 0.613em gap down to NIL */
+  @supports (text-box: trim-both cap alphabetic) {
+    .hero__role { margin-bottom: calc(4.456vw + 1.16px); }
   }
 
   .accordion { flex-direction: column; height: auto; }
