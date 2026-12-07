@@ -64,3 +64,27 @@ window.addEventListener("resize", scheduleFit);
 document.addEventListener("languagechange:site", scheduleFit);
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleFit);
 fitRows();
+
+// Home hero → compact header. The hero is sticky (styles.css); --p tells it how far
+// it has collapsed: 0 at the top of the page, 1 once only the header is left on
+// screen. Driven straight by the scroll position, so it plays forwards and backwards
+// with the scroll. With reduced motion it switches state halfway instead of moving.
+const hero = document.querySelector(".hero");
+if (hero) {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let heroFrame = 0;
+  const updateHero = () => {
+    heroFrame = 0;
+    if (mobile.matches) { hero.style.removeProperty("--p"); return; }
+    const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
+    const travel = hero.offsetHeight - (156 * u + 10);
+    let p = travel > 0 ? Math.min(Math.max(window.scrollY / travel, 0), 1) : 1;
+    if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;
+    hero.style.setProperty("--p", p.toFixed(4));
+  };
+  const scheduleHero = () => { if (!heroFrame) heroFrame = requestAnimationFrame(updateHero); };
+  window.addEventListener("scroll", scheduleHero, { passive: true });
+  window.addEventListener("resize", scheduleHero);
+  mobile.addEventListener("change", scheduleHero);
+  updateHero();
+}

@@ -71,18 +71,33 @@ input:focus-visible {
 /* ==========================================================================
    Hero
    ========================================================================== */
-/* The hero and the white stripe under the name fill the first screen exactly: the
-   hero is one screen minus the stripe (the About row's 10px top border), so the
-   stripe is the last thing visible before scrolling. svh = the height with the browser's toolbars
-   showing, so the stripe is never hidden behind them. The name and the role are
-   measured from the bottom (as in Figma: 804 tall, name box ends 10 below the stripe,
-   role sits right above the name), so they stay on the stripe at any window height.
-   min-height keeps room for the language switcher on very short windows. */
+/* The hero and the white stripe under the name fill the first screen exactly
+   (svh = the height with the browser's toolbars showing, so the stripe is never
+   hidden behind them). The name and the role are measured from the stripe (as in
+   Figma: name box ends 10 below it, role sits right above the name), so they stay on
+   it at any window height. min-height keeps room for the language switcher.
+
+   Scrolling shrinks it into the compact header (Figma "Portfolio v3 (Main) · Dark",
+   scrolled frame): the hero is sticky, so once only its bottom 156 (+ the stripe) is
+   left on screen it stays there as the header. script.js sets --p, from 0 (full
+   hero) to 1 (header pinned), and the name, role and language switcher move with it. */
 .hero {
-  position: relative;
-  height: calc(100vh - 10px);
-  height: calc(100svh - 10px);
-  min-height: calc(560 * var(--u));
+  --p: 0;
+  --header: calc(156 * var(--u));
+  --hero-h: max(100svh, calc(560 * var(--u) + 10px));
+  position: sticky;
+  top: calc(var(--header) + 10px - var(--hero-h));
+  z-index: 2;
+  height: var(--hero-h);
+  background: var(--background-base);
+}
+/* The white stripe under the name; it stays under the header when it is pinned */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 10px;
+  background: var(--border-default);
 }
 
 /* Language switcher: the CAT / ENG / ESP button opens a small menu (i18n.js) */
@@ -93,6 +108,11 @@ input:focus-visible {
   top: 38px;
   right: calc(77 * var(--u));
   z-index: 5;
+}
+/* On the home page it stays on screen and drops to the header's centre line (70) */
+.hero .lang-switch {
+  position: fixed;
+  top: calc(38px + (70 * var(--u) - 38px) * var(--p));
 }
 .lang {
   position: relative;
@@ -174,20 +194,36 @@ input:focus-visible {
 .hero__name {
   position: absolute;
   left: calc(72 * var(--u));
-  bottom: calc(-10 * var(--u));
+  bottom: calc(10px - 10 * var(--u));
   width: calc(660em / 128);
   height: calc(390em / 128);
   font-size: calc(128 * var(--u));
   font-weight: 700;
   line-height: calc(130em / 128);
 }
+/* Each line (and the fillers in its letters) knows, in 1/128 em of the big name:
+   --x/--y its own top-left, --lx/--by where its baseline starts, and in u how far
+   that baseline point travels to its place in the header (--dx/--dy). In the header
+   the name is 40 instead of 128, so everything scales by 1 - 0.6875 * --p around it. */
 .hero__line {
   position: absolute;
+  left: calc(var(--x) * 1em / 128);
+  top: calc(var(--y) * 1em / 128);
   white-space: nowrap;
 }
-.hero__line--1 { top: 0;                    left: 0; }
-.hero__line--2 { top: calc(130em / 128);    left: calc(1em / 128); }
-.hero__line--3 { top: calc(260em / 128);    left: calc(4em / 128); }
+.hero__line--1, .filler--1 { --lx: 0; --by: 123; --dx: 11;  --dy: 204; }
+.hero__line--2, .filler--2 { --lx: 1; --by: 253; --dx: 77;  --dy: 74; }
+.hero__line--3, .filler--3 { --lx: 4; --by: 383; --dx: 267; --dy: -56; }
+.hero__line--1 { --x: 0; --y: 0; }
+.hero__line--2 { --x: 1; --y: 130; }
+.hero__line--3 { --x: 4; --y: 260; }
+.hero__line,
+.filler {
+  transform-origin: calc((var(--lx) - var(--x)) * 1em / 128) calc((var(--by) - var(--y)) * 1em / 128);
+  transform:
+    translate(calc(var(--dx) * var(--u) * var(--p)), calc(var(--dy) * var(--u) * var(--p)))
+    scale(calc(1 - 0.6875 * var(--p)));
+}
 
 /* Where the line box sits around the letters depends on each browser's reading of
    the font's ascent/descent, so Safari can draw the name a few px higher than Chrome.
@@ -196,9 +232,9 @@ input:focus-visible {
    so the bottom of VILADEMUNT touches the stripe in every browser. */
 @supports (text-box: trim-both cap alphabetic) {
   .hero__line { text-box: trim-both cap alphabetic; }
-  .hero__line--1 { top: calc(19.32em / 128); }
-  .hero__line--2 { top: calc(149.32em / 128); }
-  .hero__line--3 { top: calc(279.32em / 128); }
+  .hero__line--1 { --y: 19.32; }
+  .hero__line--2 { --y: 149.32; }
+  .hero__line--3 { --y: 279.32; }
 }
 
 .filler {
@@ -210,14 +246,27 @@ input:focus-visible {
   background: var(--text-primary);
 }
 
+/* The role moves next to the name in the header: 96 → 40, baseline from 402 to 53
+   above the stripe, and from x 72 to 580 */
 .hero__role {
   position: absolute;
   left: calc(72 * var(--u));
-  bottom: calc(380 * var(--u));
+  bottom: calc(10px + 380 * var(--u));
   font-size: calc(96 * var(--u));
   font-weight: 200;
   line-height: calc(130 * var(--u));
   white-space: nowrap;
+  transform-origin: 0 calc(108 * var(--u));
+  transform:
+    translate(calc(508 * var(--u) * var(--p)), calc(349 * var(--u) * var(--p)))
+    scale(calc(1 - 0.58333 * var(--p)));
+}
+@supports (text-box: trim-both cap alphabetic) {
+  .hero__role {
+    text-box: trim-both cap alphabetic;
+    bottom: calc(10px + 402 * var(--u));
+    transform-origin: 0 100%;
+  }
 }
 
 /* Fade the hero type in once Oswald has loaded (no flash of the fallback font) */
@@ -226,10 +275,13 @@ input:focus-visible {
 .fonts-loading .hero__name,
 .fonts-loading .hero__role { opacity: 0; }
 
-/* Content sits above the hero so its top border covers the bottom of the type */
 .content {
   position: relative;
   z-index: 1;
+}
+/* On wide screens the stripe belongs to the hero (so it can stay under the header) */
+@media (min-width: 901px) {
+  .content .about-row { border-top: 0; height: 558px; } /* same 548 inside as Figma */
 }
 
 /* ==========================================================================
@@ -644,6 +696,9 @@ input:focus-visible {
    ========================================================================== */
 @media (max-width: 900px) {
   .hero {
+    position: relative;
+    top: auto;
+    z-index: auto;
     height: auto;
     min-height: calc(100svh - 10px);
     display: flex;
@@ -651,7 +706,12 @@ input:focus-visible {
     justify-content: flex-end;
     padding: 120px 20px 0;
   }
-  .lang-switch { top: 24px; right: 20px; }
+  .lang-switch,
+  .hero .lang-switch { position: absolute; top: 24px; right: 20px; }
+  .hero::after { content: none; }
+  .hero__line,
+  .filler,
+  .hero__role { transform: none; }
 
   .hero__name {
     position: relative;
@@ -669,6 +729,7 @@ input:focus-visible {
     margin-bottom: 8px;
     font-size: 12vw;
     line-height: 1.35;
+    text-box: normal;
   }
 
   .accordion { flex-direction: column; height: auto; }
