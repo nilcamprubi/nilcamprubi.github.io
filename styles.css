@@ -78,16 +78,17 @@ input:focus-visible {
    it at any window height. min-height keeps room for the language switcher.
 
    Scrolling shrinks it into the compact header (Figma "Portfolio v3 (Main) · Dark",
-   scrolled frame): the hero is sticky, so once only its bottom 120 (+ the stripe) is
+   scrolled frame): the hero is sticky, so once only its bottom 96 (+ the stripe) is
    left on screen it stays there as the header. script.js sets --p, from 0 (full
    hero) to 1 (header pinned), and the name, role and language switcher move with it.
 
-   Everything moves at once on a clear ease-in-out, with the name on its own curves
-   (script.js): sideways travel (--pa) runs a little ahead, the words shrink all the
-   way (--ps), and vertically the three lines stay a stack whose spacing shrinks with
-   the text (--pc), closing into one row at the end. These curves keep every word
-   clear of the others at every step, on every size. The role fades out where it is
-   and fades back in already in its place in the header (--ro).
+   Everything moves at once on an ease-in-out, and the name's paths are worked out in
+   script.js: on desktop the words shrink and move over the same span, heading for
+   their places in the header row as laid out at their current size, so they never
+   meet; on phones they follow the curves --pa, --pc and --ps. The role fades out
+   where it is and fades back in already in its place in the header (--ro). The
+   transforms below, built from those variables, are how script.js measures where
+   everything ends up.
 
    Where the browser supports scroll-driven animations, script.js turns those curves
    into transform keyframes for each moving part, tied to the scroll below: the
@@ -102,7 +103,7 @@ input:focus-visible {
   --rq: 0;
   --rs: 0;
   --ro: 1;
-  --header: calc(120 * var(--u));
+  --header: calc(96 * var(--u));
   --hero-h: max(100svh, calc(560 * var(--u) + 10px));
   position: sticky;
   top: calc(var(--header) + 4px - var(--hero-h));
@@ -153,10 +154,10 @@ input:focus-visible {
   right: calc(77 * var(--u));
   z-index: 5;
 }
-/* On the home page it stays on screen and drops into the header (top 50, beside the name) */
+/* On the home page it stays on screen and drops into the header (top 37, centred on the name) */
 .hero .lang-switch {
   position: fixed;
-  transform: translateY(calc((50 * var(--u) - 38px) * var(--p)));
+  transform: translateY(calc((37 * var(--u) - 38px) * var(--p)));
 }
 .lang {
   position: relative;
@@ -248,16 +249,16 @@ input:focus-visible {
 /* Each line (and the fillers in its letters) knows, in 1/128 em of the big name:
    --x/--y its own top-left, --lx/--by where its baseline starts, and in u how far
    that baseline point travels to its place in the header (--dx/--dy). In the header
-   the name is 40 instead of 128, so everything scales by 1 - 0.6875 * --p around it. */
+   the name is 32 instead of 128, so everything scales by 1 - 0.75 * --ps around it. */
 .hero__line {
   position: absolute;
   left: calc(var(--x) * 1em / 128);
   top: calc(var(--y) * 1em / 128);
   white-space: nowrap;
 }
-.hero__line--1, .filler--1 { --lx: 0; --by: 123; --dx: 11;  --dy: 220; }
-.hero__line--2, .filler--2 { --lx: 1; --by: 253; --dx: 77;  --dy: 90; }
-.hero__line--3, .filler--3 { --lx: 4; --by: 383; --dx: 267; --dy: -40; }
+.hero__line--1, .filler--1 { --lx: 0; --by: 123; --dx: 11;    --dy: 227.4; }
+.hero__line--2, .filler--2 { --lx: 1; --by: 253; --dx: 63.6;  --dy: 97.4; }
+.hero__line--3, .filler--3 { --lx: 4; --by: 383; --dx: 215;   --dy: -32.6; }
 .hero__line--1 { --x: 0; --y: 0; }
 .hero__line--2 { --x: 1; --y: 130; }
 .hero__line--3 { --x: 4; --y: 260; }
@@ -266,7 +267,7 @@ input:focus-visible {
   transform-origin: calc((var(--lx) - var(--x)) * 1em / 128) calc((var(--by) - var(--y)) * 1em / 128);
   transform:
     translate(calc(var(--dx) * var(--u) * var(--pa)), calc(var(--dy) * var(--u) * var(--pc) + 6px * var(--p)))
-    scale(calc(1 - 0.6875 * var(--ps)));
+    scale(calc(1 - 0.75 * var(--ps)));
 }
 
 /* Where the line box sits around the letters depends on each browser's reading of
@@ -290,8 +291,8 @@ input:focus-visible {
   background: var(--text-primary);
 }
 
-/* The role moves next to the name in the header: 96 → 40, baseline from 402 to 37
-   above the stripe, and from x 72 to 580. It doesn't travel there: it fades out where
+/* The role moves next to the name in the header: 96 → 32, baseline from 402 to 29.6
+   above the stripe, and from x 72 to 479.4. It doesn't travel there: it fades out where
    it is, and while hidden it is put in its header place (--ra, --rq and --rs go to
    1), where it fades back in (--ro, script.js). */
 .hero__role {
@@ -304,8 +305,8 @@ input:focus-visible {
   white-space: nowrap;
   transform-origin: 0 calc(108 * var(--u));
   transform:
-    translate(calc(508 * var(--u) * var(--ra)), calc((365 * var(--u) + 6px) * var(--rq)))
-    scale(calc(1 - 0.58333 * var(--rs)));
+    translate(calc(407.4 * var(--u) * var(--ra)), calc((372.4 * var(--u) + 6px) * var(--rq)))
+    scale(calc(1 - 0.66667 * var(--rs)));
   opacity: var(--ro, 1);
 }
 @supports (text-box: trim-both cap alphabetic) {
@@ -742,14 +743,14 @@ input:focus-visible {
    Small screens: stack everything; every panel is open, no animation
    ========================================================================== */
 @media (max-width: 900px) {
-  /* Phones: the same collapse into a 64px header: the name on one line next to the
+  /* Phones: the same collapse into a 56px header: the name on one line next to the
      language switcher, with "UI/UX Designer" above it at the same size (ExtraLight).
      Above, as in the big hero, so it never has to cross the name on its way. Sizes depend on the phone's width, so script.js measures them
      and sets, as plain px numbers: --mF (big name size), --mc (header text size,
      --ms = mc / mF), --mh0 (the name's header baseline, from the stripe), --mrdy and
      --mrs (the role's travel and scale) and --hero-px (the hero's height). */
   .hero {
-    --mh: 64px;
+    --mh: 56px;
     top: calc(var(--mh) + 4px - var(--hero-px, 9999) * 1px);
     height: auto;
     min-height: 100svh;

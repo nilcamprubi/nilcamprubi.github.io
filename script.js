@@ -76,23 +76,27 @@ const hero = document.querySelector(".hero");
 if (hero) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scrollTimeline = window.CSS && CSS.supports("animation-timeline: scroll()");
-  const PHONE_HEADER = 64; // --mh in styles.css
+  const PHONE_HEADER = 56; // --mh in styles.css
   const STRIPE_PINNED = 4; // the stripe thins from 10 to 4 as the header collapses
   const role = hero.querySelector(".hero__role");
   const lang = hero.querySelector(".lang-switch");
   const lines = [1, 2, 3].map((n) => hero.querySelector(`.hero__line--${n}`));
+  // each line with the counter fillers drawn in its letters, which move with it
+  const lineParts = [1, 2, 3].map((n) => [...hero.querySelectorAll(`.hero__line--${n}, .filler--${n}`)]);
   let travel = 1;
-  let shrink = 0.6875; // how much of the name's size goes (128 → 40 on desktop)
+  let shrink = 0.75; // how much of the name's size goes (128 → 32 on desktop)
+  let ends = []; // each line's full travel and end scale (measured)
+  let starts = []; // each line's baseline start point
   let heroFrame = 0;
 
   // The whole collapse runs on an ease-in-out (sine): it sets off gently, speeds up
   // mid-way and settles softly into the header, never moving much faster than the
   // scroll itself (at most ~1.6×), so a single wheel step never makes it jump.
   const ease = (p) => (1 - Math.cos(Math.PI * p)) / 2;
-  // On top of it, the name's own curves: sideways travel runs a little ahead
-  // (ease-out), the words shrink all the way (ease-out), and vertically the lines stay
-  // a stack whose spacing shrinks with the text, closing into one row over the last
-  // 15%. These keep every word clear of the others at every step, on every size.
+  // On phones, the name's own curves on top of it: sideways travel runs a little
+  // ahead (ease-out), the words shrink all the way (ease-out), and vertically the
+  // lines stay a stack whose spacing shrinks with the text, closing into one row over
+  // the last 15%. These keep every word clear of the others at every step.
   const curves = (p) => {
     const e = ease(p);
     const pa = 1 - Math.pow(1 - e, 2.5);
@@ -102,13 +106,46 @@ if (hero) {
     const pc = 1 - (1 - shrink * ps) * (1 - merge);
     return { e, pa, pc, ps };
   };
+  // Where each line of the name is at p: its translation and scale.
+  // Desktop: the words shrink evenly all the way, and NIL travels to its header spot
+  // at the same pace, so shrinking and moving start and end together. The other two
+  // words head for their places in the header row as it would be laid out at their
+  // current size: every gap grows and shrinks with the text, so however big they
+  // still are they can't run into each other. They spread sideways first (ease-out)
+  // and climb into the row last (ease-in), all within the same span.
+  // Phones: the row at an in-between size would be wider than the screen, so there
+  // the lines follow the curves above and the shrinking eases out a little earlier.
+  const lineAt = (i, p) => {
+    const end = ends[i];
+    const c = curves(p);
+    if (mobile.matches) {
+      return { tx: end.tx * c.pa, ty: end.ty * c.pc + 6 * c.e, s: 1 - (1 - end.s) * c.ps };
+    }
+    // Sideways everything is measured from NIL (the row's start), and vertically from
+    // VILADEMUNT, which sits on the stripe: it only ever rises, and the stack shrinks
+    // down onto it, so no word ever dips under the stripe.
+    const E = c.e;
+    const sf = ends[0].s;
+    const s = 1 - (1 - sf) * E;
+    const side = 1 - Math.pow(1 - E, 2);
+    const climb = Math.pow(E, 8);
+    const x0 = starts[i].x - starts[0].x; // where it starts, from NIL
+    const y0 = starts[i].y - starts[2].y; // ... and from VILADEMUNT
+    const x1 = x0 + end.tx - ends[0].tx; // its place in the header row
+    const y1 = y0 + end.ty - ends[2].ty;
+    const x = x0 * s * (1 - side) + x1 * (s / sf) * side;
+    const y = y0 * s * (1 - climb) + y1 * (s / sf) * climb;
+    return { tx: ends[0].tx * E + x - x0, ty: ends[2].ty * E + y - y0 + 6 * E, s };
+  };
   // "UI/UX Designer" doesn't travel: it fades out where it is over the first 30% of
-  // the scroll, and fades back in already in its header spot, at header size. On
-  // desktop that is while the name settles (from 65%, when no word comes near that
-  // spot any more); on phones the name only clears it as it lands, so there the role
-  // fades in over a short stretch of scroll after the header has pinned.
+  // the scroll and fades back in already in its header spot, at header size, over a
+  // short stretch of scroll once the header has pinned and the name has landed.
   const ROLE_OUT = 0.3;
-  const roleIn = () => (mobile.matches ? [1, 1.15] : [0.65, 1]);
+  const roleIn = () => [1, 1.15];
+  const transformAt = (i, p) => {
+    const t = lineAt(i, p);
+    return `translate(${t.tx.toFixed(2)}px, ${t.ty.toFixed(2)}px) scale(${t.s.toFixed(5)})`;
+  };
   const roleState = (p) => {
     const [from, to] = roleIn();
     const placed = p > ROLE_OUT ? 1 : 0;
@@ -128,7 +165,12 @@ if (hero) {
   const writeKeyframes = () => {
     const parts = [...lines, role, lang];
     parts.forEach((el) => (el.style.animation = "none"));
-    const ends = lines.map((el) => ({
+    lineParts.flat().forEach((el) => (el.style.transform = ""));
+    starts = lines.map((el) => {
+      const [ox, oy] = getComputedStyle(el).transformOrigin.split(" ").map(parseFloat);
+      return { x: el.offsetLeft + ox, y: el.offsetTop + oy }; // its baseline start point
+    });
+    ends = lines.map((el) => ({
       tx: probe(el, { pa: 1 }).e,
       ty: probe(el, { pc: 1 }).f,
       s: probe(el, { ps: 1 }).a,
@@ -143,18 +185,11 @@ if (hero) {
     // the curves closely
     const stops = Array.from({ length: 101 }, (_, i) => i / 100);
     const pct = (p) => `${+(p * 100).toFixed(3)}%`;
-    const line = (end) => stops.map((p) => {
-      const c = curves(p);
-      const x = (end.tx * c.pa).toFixed(2);
-      const y = (end.ty * c.pc + 6 * c.e).toFixed(2);
-      const s = (1 - (1 - end.s) * c.ps).toFixed(5);
-      return `${pct(p)} { transform: translate(${x}px, ${y}px) scale(${s}); }`;
-    }).join("\n");
-    let css = ends.map((end, i) => `@keyframes hero-move-${i + 1} {\n${line(end)}\n}`).join("\n");
+    const lineCss = (i) => stops.map((p) => `${pct(p)} { transform: ${transformAt(i, p)}; }`).join("\n");
+    let css = lines.map((_, i) => `@keyframes hero-move-${i + 1} {\n${lineCss(i)}\n}`).join("\n");
     css += `\n@keyframes hero-move-lang {\n${stops.map((p) => `${pct(p)} { transform: translateY(${(langY * curves(p).e).toFixed(2)}px); }`).join("\n")}\n}`;
     css += `\n@keyframes hero-stripe {\n${stops.map((p) => `${pct(p)} { transform: scaleY(${(1 - 0.6 * curves(p).e).toFixed(4)}); }`).join("\n")}\n}`;
-    // the role's own timeline runs to the end of its fade-in, which on phones is past
-    // the header pinning
+    // the role's own timeline runs to the end of its fade-in, past the header pinning
     const [inFrom, inTo] = roleIn();
     const roleRange = inTo;
     hero.style.setProperty("--role-travel", `${travel * roleRange}px`);
@@ -181,14 +216,14 @@ ${at(inFrom)} { ${placed} opacity: 0; }
   const measureHero = () => {
     if (mobile.matches) {
       // Phone header: the name on one line (11.675 em wide, as in Figma) between the
-      // 20px margin and the language switcher, at most 24px, with "UI/UX Designer"
+      // 20px margin and the language switcher, at most 20px, with "UI/UX Designer"
       // above it at the same size, 1.25 em higher. Cap height is 0.81 em, and the two
       // lines are centred in the header. All values are offsets from the stripe's top
       // and passed as plain px numbers for the CSS to use.
       const vw = window.innerWidth; // same as 100vw in CSS
       const big = (vw - 40) / 5.2;
       const room = vw - 40 - (lang ? lang.offsetWidth : 70) - 16;
-      const small = Math.min(24, room / 11.675);
+      const small = Math.min(20, room / 11.675);
       const blockTop = (PHONE_HEADER - 2.06 * small) / 2;
       const roleBase = blockTop + 0.81 * small - PHONE_HEADER;
       const nameBase = roleBase + 1.25 * small;
@@ -210,7 +245,7 @@ ${at(inFrom)} { ${placed} opacity: 0; }
       travel = h - (PHONE_HEADER + STRIPE_PINNED);
     } else {
       const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
-      travel = hero.offsetHeight - (120 * u + STRIPE_PINNED);
+      travel = hero.offsetHeight - (96 * u + STRIPE_PINNED);
     }
     travel = Math.max(travel, 1);
     hero.style.setProperty("--travel", `${travel}px`);
@@ -223,10 +258,14 @@ ${at(inFrom)} { ${placed} opacity: 0; }
     if (usesTimeline()) return;
     let p = Math.max(window.scrollY / travel, 0);
     if (reduceMotion.matches) p = p < 0.5 ? 0 : 2;
-    const { e, pa, pc, ps } = curves(Math.min(p, 1));
+    const pp = Math.min(p, 1);
     const r = roleState(Math.min(p, roleIn()[1]));
-    const vars = { p: e, pa, pc, ps, ...r };
+    const vars = { p: curves(pp).e, ...r };
     setVars(Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, v.toFixed(4)])));
+    lineParts.forEach((els, i) => {
+      const t = transformAt(i, pp);
+      els.forEach((el) => (el.style.transform = t));
+    });
   };
   const scheduleHero = () => { if (!heroFrame) heroFrame = requestAnimationFrame(updateHero); };
   const remeasure = () => { measureHero(); updateHero(); };
