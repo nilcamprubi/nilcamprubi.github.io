@@ -81,7 +81,7 @@ if (hero) {
     if (mobile.matches) {
       // Phone header: the name on one line (11.675 em wide, as in Figma) between the
       // 20px margin and the language switcher, at most 24px, with "UI/UX Designer"
-      // under it at the same size, 1.25 em lower. Cap height is 0.81 em, and the two
+      // above it at the same size, 1.25 em higher. Cap height is 0.81 em, and the two
       // lines are centred in the header. All values are offsets from the stripe's top
       // and passed as plain px numbers for the CSS to use.
       const vw = window.innerWidth; // same as 100vw in CSS
@@ -90,8 +90,8 @@ if (hero) {
       const room = vw - 40 - (lang ? lang.offsetWidth : 70) - 16;
       const small = Math.min(24, room / 11.675);
       const blockTop = (PHONE_HEADER - 2.06 * small) / 2;
-      const nameBase = blockTop + 0.81 * small - PHONE_HEADER;
-      const roleBase = nameBase + 1.25 * small;
+      const roleBase = blockTop + 0.81 * small - PHONE_HEADER;
+      const nameBase = roleBase + 1.25 * small;
       const h = hero.offsetHeight;
       const stripeTop = h - 10;
       const role = hero.querySelector(".hero__role");
@@ -111,7 +111,13 @@ if (hero) {
     }
     let p = travel > 0 ? Math.min(Math.max(window.scrollY / travel, 0), 1) : 1;
     if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;
+    // Two phases (see styles.css): shrink + slide sideways, then settle vertically.
+    const ease = (t) => t * t * (3 - 2 * t);
+    const pa = ease(Math.min(p / 0.5, 1));
+    const pc = ease(Math.max((p - 0.5) / 0.5, 0));
     hero.style.setProperty("--p", p.toFixed(4));
+    hero.style.setProperty("--pa", pa.toFixed(4));
+    hero.style.setProperty("--pc", pc.toFixed(4));
   };
   const scheduleHero = () => { if (!heroFrame) heroFrame = requestAnimationFrame(updateHero); };
   window.addEventListener("scroll", scheduleHero, { passive: true });
