@@ -71,16 +71,17 @@ input:focus-visible {
 /* ==========================================================================
    Hero
    ========================================================================== */
-/* The hero fills the first screen: the stripe under the name is the bottom edge of
-   what visitors see before scrolling. svh = the height with the browser's toolbars
+/* The hero and the white stripe under the name fill the first screen exactly: the
+   hero is one screen minus the stripe (the About row's 10px top border), so the
+   stripe is the last thing visible before scrolling. svh = the height with the browser's toolbars
    showing, so the stripe is never hidden behind them. The name and the role are
    measured from the bottom (as in Figma: 804 tall, name box ends 10 below the stripe,
    role sits right above the name), so they stay on the stripe at any window height.
    min-height keeps room for the language switcher on very short windows. */
 .hero {
   position: relative;
-  height: 100vh;
-  height: 100svh;
+  height: calc(100vh - 10px);
+  height: calc(100svh - 10px);
   min-height: calc(560 * var(--u));
 }
 
@@ -644,7 +645,7 @@ input:focus-visible {
 @media (max-width: 900px) {
   .hero {
     height: auto;
-    min-height: 100svh;
+    min-height: calc(100svh - 10px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
