@@ -695,23 +695,44 @@ input:focus-visible {
    Small screens: stack everything; every panel is open, no animation
    ========================================================================== */
 @media (max-width: 900px) {
+  /* Phones: the same collapse into a 64px header, with the name on one line next to
+     the language switcher. Sizes depend on the phone's width, so script.js measures
+     them and sets, as plain px numbers: --mF (big name size), --mc (header name size,
+     --ms = mc / mF), --mh0 (the header baseline's offset from the stripe) and
+     --hero-px (the hero's height, for the sticky offset). */
   .hero {
-    position: relative;
-    top: auto;
-    z-index: auto;
+    --mh: 64px;
+    top: calc(var(--mh) + 10px - var(--hero-px, 9999) * 1px);
     height: auto;
-    min-height: calc(100svh - 10px);
+    min-height: 100svh;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: 120px 20px 0;
+    padding: 120px 20px 10px;
   }
-  .lang-switch,
-  .hero .lang-switch { position: absolute; top: 24px; right: 20px; }
-  .hero::after { content: none; }
+  .content .about-row { border-top: 0; }
+  .lang-switch { top: 24px; right: 20px; }
+  .hero .lang-switch {
+    right: 20px;
+    top: calc(24px + (var(--mh) / 2 - 15px - 24px) * var(--p));
+  }
+  .hero__line--1, .filler--1 { --mdx: 0;
+    --mdy: calc(var(--mh0, 0) + 257 * var(--mF, 0) / 128); }
+  .hero__line--2, .filler--2 { --mdx: calc(1.675 * var(--mc, 0) - var(--mF, 0) / 128);
+    --mdy: calc(var(--mh0, 0) + 127 * var(--mF, 0) / 128); }
+  .hero__line--3, .filler--3 { --mdx: calc(6.5 * var(--mc, 0) - 4 * var(--mF, 0) / 128);
+    --mdy: calc(var(--mh0, 0) - 3 * var(--mF, 0) / 128); }
   .hero__line,
-  .filler,
-  .hero__role { transform: none; }
+  .filler {
+    transform:
+      translate(calc(var(--mdx) * 1px * var(--p)), calc(var(--mdy) * 1px * var(--p)))
+      scale(calc(1 - (1 - var(--ms, 1)) * var(--p)));
+  }
+  /* No room for the role in the phone header: it scrolls away and fades out */
+  .hero__role {
+    transform: none;
+    filter: opacity(calc(1 - 2 * var(--p))); /* not opacity: that one has a fade-in transition */
+  }
 
   .hero__name {
     position: relative;

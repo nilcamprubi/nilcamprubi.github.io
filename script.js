@@ -73,11 +73,31 @@ const hero = document.querySelector(".hero");
 if (hero) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let heroFrame = 0;
+  const PHONE_HEADER = 64; // --mh in styles.css
   const updateHero = () => {
     heroFrame = 0;
-    if (mobile.matches) { hero.style.removeProperty("--p"); return; }
-    const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
-    const travel = hero.offsetHeight - (156 * u + 10);
+    let travel;
+    if (mobile.matches) {
+      // Phone header: the name goes on one line (11.675 em wide, as in Figma) between
+      // the 20px margin and the language switcher, at most 24px. Its cap height is
+      // 0.81 em, so centring it in the 64px header puts the baseline 0.405 em below
+      // the middle. Everything is passed as plain px numbers for the CSS to use.
+      const vw = window.innerWidth; // same as 100vw in CSS
+      const big = (vw - 40) / 5.2;
+      const lang = hero.querySelector(".lang-switch");
+      const room = vw - 40 - (lang ? lang.offsetWidth : 70) - 16;
+      const small = Math.min(24, room / 11.675);
+      const h = hero.offsetHeight;
+      hero.style.setProperty("--mF", big.toFixed(3));
+      hero.style.setProperty("--mc", small.toFixed(3));
+      hero.style.setProperty("--ms", (small / big).toFixed(5));
+      hero.style.setProperty("--mh0", (-PHONE_HEADER / 2 + 0.405 * small).toFixed(3));
+      hero.style.setProperty("--hero-px", h);
+      travel = h - (PHONE_HEADER + 10);
+    } else {
+      const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
+      travel = hero.offsetHeight - (156 * u + 10);
+    }
     let p = travel > 0 ? Math.min(Math.max(window.scrollY / travel, 0), 1) : 1;
     if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;
     hero.style.setProperty("--p", p.toFixed(4));
@@ -86,5 +106,7 @@ if (hero) {
   window.addEventListener("scroll", scheduleHero, { passive: true });
   window.addEventListener("resize", scheduleHero);
   mobile.addEventListener("change", scheduleHero);
+  document.addEventListener("languagechange:site", scheduleHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(scheduleHero);
   updateHero();
 }
