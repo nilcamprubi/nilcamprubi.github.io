@@ -82,14 +82,24 @@ input:focus-visible {
    left on screen it stays there as the header. script.js sets --p, from 0 (full
    hero) to 1 (header pinned), and the name, role and language switcher move with it.
 
-   Everything moves at once, but each word's sideways travel and shrinking (--pa)
-   run ahead of its vertical travel (--pc), so it curves: the words have already
-   cleared each other sideways by the time they meet on the header line, and no text
-   ever overlaps another mid-way. */
+   Everything moves at once, on curves (script.js): sideways travel (--pa) runs a
+   little ahead, the words shrink all the way (--ps), and vertically the three lines
+   stay a stack whose spacing shrinks with the text (--pc), closing into one row over
+   the last 15%. These curves keep every word clear of the others at every step, on
+   every size.
+
+   Where the browser supports scroll-driven animations, script.js turns those curves
+   into transform keyframes for each moving part, tied to the scroll below: the
+   browser then runs them alongside the scroll itself, off the main thread, so the
+   motion never trails the page. Elsewhere script.js sets the variables on scroll. */
 .hero {
   --p: 0;
   --pa: 0;
   --pc: 0;
+  --ps: 0;
+  --ra: 0;
+  --rq: 0;
+  --rs: 0;
   --header: calc(156 * var(--u));
   --hero-h: max(100svh, calc(560 * var(--u) + 10px));
   position: sticky;
@@ -98,6 +108,28 @@ input:focus-visible {
   height: var(--hero-h);
   background: var(--background-base);
 }
+@keyframes hero-stripe {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(0.4); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .hero__line, .filler, .hero__role, .hero::after, .hero .lang-switch {
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px var(--travel, 100vh); /* set by script.js */
+    }
+    /* keyframes written by script.js, as they depend on the window's size */
+    .hero__line--1, .filler--1 { animation-name: hero-move-1; }
+    .hero__line--2, .filler--2 { animation-name: hero-move-2; }
+    .hero__line--3, .filler--3 { animation-name: hero-move-3; }
+    .hero__role { animation-name: hero-move-role; }
+    .hero .lang-switch { animation-name: hero-move-lang; }
+    .hero::after { animation-name: hero-stripe; }
+  }
+}
 /* The white stripe under the name; it thins from 10 to 4 as the hero collapses and
    stays under the header when it is pinned. Its top edge moves down 6px on the way,
    so everything placed from it (name, role) adds 6px * --p to its travel. */
@@ -105,7 +137,9 @@ input:focus-visible {
   content: "";
   position: absolute;
   left: 0; right: 0; bottom: 0;
-  height: calc(10px - 6px * var(--p));
+  height: 10px;
+  transform-origin: 50% 100%;
+  transform: scaleY(calc(1 - 0.6 * var(--p)));
   background: var(--border-default);
 }
 
@@ -121,7 +155,7 @@ input:focus-visible {
 /* On the home page it stays on screen and drops to the header's centre line (70) */
 .hero .lang-switch {
   position: fixed;
-  top: calc(38px + (70 * var(--u) - 38px) * var(--p));
+  transform: translateY(calc((70 * var(--u) - 38px) * var(--p)));
 }
 .lang {
   position: relative;
@@ -231,7 +265,7 @@ input:focus-visible {
   transform-origin: calc((var(--lx) - var(--x)) * 1em / 128) calc((var(--by) - var(--y)) * 1em / 128);
   transform:
     translate(calc(var(--dx) * var(--u) * var(--pa)), calc(var(--dy) * var(--u) * var(--pc) + 6px * var(--p)))
-    scale(calc(1 - 0.6875 * var(--pa)));
+    scale(calc(1 - 0.6875 * var(--ps)));
 }
 
 /* Where the line box sits around the letters depends on each browser's reading of
@@ -256,7 +290,9 @@ input:focus-visible {
 }
 
 /* The role moves next to the name in the header: 96 → 40, baseline from 402 to 53
-   above the stripe, and from x 72 to 580 */
+   above the stripe, and from x 72 to 580, on its own progress values (script.js):
+   --ra sideways, --rq down the hero and --rs shrinking. On screen it only ever goes
+   one way, from where it starts to the header, and shrinks evenly. */
 .hero__role {
   position: absolute;
   left: calc(72 * var(--u));
@@ -267,8 +303,8 @@ input:focus-visible {
   white-space: nowrap;
   transform-origin: 0 calc(108 * var(--u));
   transform:
-    translate(calc(508 * var(--u) * var(--pa)), calc(349 * var(--u) * var(--pc) + 6px * var(--p)))
-    scale(calc(1 - 0.58333 * var(--pa)));
+    translate(calc(508 * var(--u) * var(--ra)), calc((349 * var(--u) + 6px) * var(--rq)))
+    scale(calc(1 - 0.58333 * var(--rs)));
 }
 @supports (text-box: trim-both cap alphabetic) {
   .hero__role {
@@ -724,7 +760,7 @@ input:focus-visible {
   .lang-switch { top: 24px; right: 20px; }
   .hero .lang-switch {
     right: 20px;
-    top: calc(24px + (var(--mh) / 2 - 15px - 24px) * var(--p));
+    transform: translateY(calc((var(--mh) / 2 - 15px - 24px) * var(--p)));
   }
   .hero__line--1, .filler--1 { --mdx: 0;
     --mdy: calc(var(--mh0, 0) + 257 * var(--mF, 0) / 128); }
@@ -736,13 +772,13 @@ input:focus-visible {
   .filler {
     transform:
       translate(calc(var(--mdx) * 1px * var(--pa)), calc(var(--mdy) * 1px * var(--pc) + 6px * var(--p)))
-      scale(calc(1 - (1 - var(--ms, 1)) * var(--pa)));
+      scale(calc(1 - (1 - var(--ms, 1)) * var(--ps)));
   }
   .hero__role {
     transform-origin: 0 100%;
     transform:
-      translateY(calc(var(--mrdy, 0) * 1px * var(--pc) + 6px * var(--p)))
-      scale(calc(1 - (1 - var(--mrs, 1)) * var(--pa)));
+      translateY(calc((var(--mrdy, 0) * 1px + 6px) * var(--rq)))
+      scale(calc(1 - (1 - var(--mrs, 1)) * var(--rs)));
   }
 
   .hero__name {
