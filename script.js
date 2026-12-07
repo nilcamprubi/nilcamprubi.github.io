@@ -111,10 +111,12 @@ if (hero) {
     }
     let p = travel > 0 ? Math.min(Math.max(window.scrollY / travel, 0), 1) : 1;
     if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;
-    // Two phases (see styles.css): shrink + slide sideways, then settle vertically.
-    const ease = (t) => t * t * (3 - 2 * t);
-    const pa = ease(Math.min(p / 0.5, 1));
-    const pc = ease(Math.max((p - 0.5) / 0.5, 0));
+    // One continuous move, on a curve (see styles.css): sideways travel and shrinking
+    // run ahead (ease-out), vertical travel lags behind (ease-in). 2.5 is the gentlest
+    // curve that keeps every word clear of the others at every step, on every size.
+    const CURVE = 2.5;
+    const pa = 1 - Math.pow(1 - p, CURVE);
+    const pc = Math.pow(p, CURVE);
     hero.style.setProperty("--p", p.toFixed(4));
     hero.style.setProperty("--pa", pa.toFixed(4));
     hero.style.setProperty("--pc", pc.toFixed(4));

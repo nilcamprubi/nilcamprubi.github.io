@@ -82,10 +82,10 @@ input:focus-visible {
    left on screen it stays there as the header. script.js sets --p, from 0 (full
    hero) to 1 (header pinned), and the name, role and language switcher move with it.
 
-   The words never cross each other: over the first half (--pa, 0 → 1) each one only
-   shrinks towards its own baseline and slides sideways to its final x, so they stay
-   on separate rows; over the second half (--pc, 0 → 1) they only move vertically
-   onto the header line, where their x ranges no longer overlap. */
+   Everything moves at once, but each word's sideways travel and shrinking (--pa)
+   run ahead of its vertical travel (--pc), so it curves: the words have already
+   cleared each other sideways by the time they meet on the header line, and no text
+   ever overlaps another mid-way. */
 .hero {
   --p: 0;
   --pa: 0;
