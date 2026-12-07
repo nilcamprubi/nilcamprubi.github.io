@@ -67,11 +67,11 @@ fitRows();
 
 // Home hero → compact header. The hero is sticky (styles.css); p tells it how far it
 // has collapsed: 0 at the top of the page, 1 once only the header is left on screen.
-// Where the browser supports scroll-driven animations, each moving part gets transform
+// Where the browser supports scroll-driven animations, each moving part gets
 // keyframes tied to the scroll (written below whenever sizes change), which the
 // browser runs alongside the scroll itself, off the main thread. Elsewhere, and with
 // reduced motion (which switches state halfway instead of moving), this script sets
-// --p, --pa, --pc and --ps on scroll and the CSS transforms follow them.
+// the variables on scroll and the CSS transforms follow them.
 const hero = document.querySelector(".hero");
 if (hero) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -83,26 +83,37 @@ if (hero) {
   const lines = [1, 2, 3].map((n) => hero.querySelector(`.hero__line--${n}`));
   let travel = 1;
   let shrink = 0.6875; // how much of the name's size goes (128 → 40 on desktop)
-  let roleDrop = 1; // how far the role moves down the hero (px)
   let heroFrame = 0;
 
-  // The curves: sideways travel runs a little ahead (ease-out), the words shrink all
-  // the way (ease-out), and vertically the lines stay a stack whose spacing shrinks
-  // with the text, closing into one row over the last 15%. These keep every word
-  // clear of the others at every step, on every size.
-  // The role shrinks evenly and, on screen, only ever moves one way: straight down
-  // to the header at an even pace on desktop (sideways it keeps pace with the name),
-  // a touch ahead of even on phones, where it sits right above the name. As the hero
-  // itself scrolls up meanwhile, its move down the hero (--rq) makes up for that.
+  // The whole collapse runs on an ease-in-out (sine): it sets off gently, speeds up
+  // mid-way and settles softly into the header, never moving much faster than the
+  // scroll itself (at most ~1.6×), so a single wheel step never makes it jump.
+  const ease = (p) => (1 - Math.cos(Math.PI * p)) / 2;
+  // On top of it, the name's own curves: sideways travel runs a little ahead
+  // (ease-out), the words shrink all the way (ease-out), and vertically the lines stay
+  // a stack whose spacing shrinks with the text, closing into one row over the last
+  // 15%. These keep every word clear of the others at every step, on every size.
   const curves = (p) => {
-    const pa = 1 - Math.pow(1 - p, 2.5);
-    const ps = 1 - Math.pow(1 - p, 2);
-    const t = Math.min(Math.max((p - 0.85) / 0.15, 0), 1);
+    const e = ease(p);
+    const pa = 1 - Math.pow(1 - e, 2.5);
+    const ps = 1 - Math.pow(1 - e, 2);
+    const t = Math.min(Math.max((e - 0.85) / 0.15, 0), 1);
     const merge = t * t * (3 - 2 * t);
     const pc = 1 - (1 - shrink * ps) * (1 - merge);
-    const onScreen = mobile.matches ? 1 - Math.pow(1 - p, 1.2) : p;
-    const rq = ((roleDrop - travel) * onScreen + travel * p) / roleDrop;
-    return { pa, pc, ps, ra: pa, rq, rs: p };
+    return { e, pa, pc, ps };
+  };
+  // "UI/UX Designer" doesn't travel: it fades out where it is over the first 30% of
+  // the scroll, and fades back in already in its header spot, at header size. On
+  // desktop that is while the name settles (from 65%, when no word comes near that
+  // spot any more); on phones the name only clears it as it lands, so there the role
+  // fades in over a short stretch of scroll after the header has pinned.
+  const ROLE_OUT = 0.3;
+  const roleIn = () => (mobile.matches ? [1, 1.15] : [0.65, 1]);
+  const roleState = (p) => {
+    const [from, to] = roleIn();
+    const placed = p > ROLE_OUT ? 1 : 0;
+    const opacity = p <= ROLE_OUT ? 1 - p / ROLE_OUT : Math.min(Math.max((p - from) / (to - from), 0), 1);
+    return { ra: placed, rq: placed, rs: placed, ro: opacity };
   };
   const setVars = (vars) => {
     for (const [k, v] of Object.entries(vars)) hero.style.setProperty(`--${k}`, v);
@@ -122,32 +133,40 @@ if (hero) {
       ty: probe(el, { pc: 1 }).f,
       s: probe(el, { ps: 1 }).a,
     }));
-    const roleEnd = {
-      tx: probe(role, { ra: 1 }).e,
-      ty: probe(role, { rq: 1 }).f,
-      s: probe(role, { rs: 1 }).a,
-    };
+    const roleEnd = probe(role, { ra: 1, rq: 1, rs: 1 });
     const langY = probe(lang, { p: 1 }).f;
     ["p", "pa", "pc", "ps", "ra", "rq", "rs"].forEach((k) => hero.style.removeProperty(`--${k}`));
     parts.forEach((el) => (el.style.animation = ""));
     shrink = 1 - ends[0].s;
-    roleDrop = roleEnd.ty || 1;
 
-    // finer steps where the lines close into a row, so the straight segments between
-    // keyframes follow the curves closely
-    const stops = [];
-    for (let i = 0; i <= 84; i += 2) stops.push(i / 100);
-    for (let i = 85; i <= 100; i += 1) stops.push(i / 100);
-    const frames = (end, role) => stops.map((p) => {
+    // a keyframe every 1% of the scroll, so the straight segments between them follow
+    // the curves closely
+    const stops = Array.from({ length: 101 }, (_, i) => i / 100);
+    const pct = (p) => `${+(p * 100).toFixed(3)}%`;
+    const line = (end) => stops.map((p) => {
       const c = curves(p);
-      const x = (end.tx * (role ? c.ra : c.pa)).toFixed(2);
-      const y = (role ? end.ty * c.rq : end.ty * c.pc + 6 * p).toFixed(2); // the role's ty includes the 6px
-      const s = (1 - (1 - end.s) * (role ? c.rs : c.ps)).toFixed(5);
-      return `${(p * 100).toFixed(0)}% { transform: translate(${x}px, ${y}px) scale(${s}); }`;
+      const x = (end.tx * c.pa).toFixed(2);
+      const y = (end.ty * c.pc + 6 * c.e).toFixed(2);
+      const s = (1 - (1 - end.s) * c.ps).toFixed(5);
+      return `${pct(p)} { transform: translate(${x}px, ${y}px) scale(${s}); }`;
     }).join("\n");
-    let css = ends.map((end, i) => `@keyframes hero-move-${i + 1} {\n${frames(end)}\n}`).join("\n");
-    css += `\n@keyframes hero-move-role {\n${frames(roleEnd, true)}\n}`;
-    css += `\n@keyframes hero-move-lang { from { transform: none; } to { transform: translateY(${langY.toFixed(2)}px); } }`;
+    let css = ends.map((end, i) => `@keyframes hero-move-${i + 1} {\n${line(end)}\n}`).join("\n");
+    css += `\n@keyframes hero-move-lang {\n${stops.map((p) => `${pct(p)} { transform: translateY(${(langY * curves(p).e).toFixed(2)}px); }`).join("\n")}\n}`;
+    css += `\n@keyframes hero-stripe {\n${stops.map((p) => `${pct(p)} { transform: scaleY(${(1 - 0.6 * curves(p).e).toFixed(4)}); }`).join("\n")}\n}`;
+    // the role's own timeline runs to the end of its fade-in, which on phones is past
+    // the header pinning
+    const [inFrom, inTo] = roleIn();
+    const roleRange = inTo;
+    hero.style.setProperty("--role-travel", `${travel * roleRange}px`);
+    const at = (p) => pct(p / roleRange);
+    const placed = `transform: translate(${roleEnd.e.toFixed(2)}px, ${roleEnd.f.toFixed(2)}px) scale(${roleEnd.a.toFixed(5)});`;
+    css += `\n@keyframes hero-move-role {
+0% { transform: none; opacity: 1; }
+${at(ROLE_OUT)} { transform: none; opacity: 0; }
+${at(ROLE_OUT + 0.001)} { ${placed} opacity: 0; }
+${at(inFrom)} { ${placed} opacity: 0; }
+100% { ${placed} opacity: 1; }
+}`;
     let sheet = document.getElementById("hero-motion");
     if (!sheet) {
       sheet = document.createElement("style");
@@ -202,10 +221,12 @@ if (hero) {
   const updateHero = () => {
     heroFrame = 0;
     if (usesTimeline()) return;
-    let p = Math.min(Math.max(window.scrollY / travel, 0), 1);
-    if (reduceMotion.matches) p = p < 0.5 ? 0 : 1;
-    const c = curves(p);
-    setVars({ p: p.toFixed(4), ...Object.fromEntries(Object.entries(c).map(([k, v]) => [k, v.toFixed(4)])) });
+    let p = Math.max(window.scrollY / travel, 0);
+    if (reduceMotion.matches) p = p < 0.5 ? 0 : 2;
+    const { e, pa, pc, ps } = curves(Math.min(p, 1));
+    const r = roleState(Math.min(p, roleIn()[1]));
+    const vars = { p: e, pa, pc, ps, ...r };
+    setVars(Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, v.toFixed(4)])));
   };
   const scheduleHero = () => { if (!heroFrame) heroFrame = requestAnimationFrame(updateHero); };
   const remeasure = () => { measureHero(); updateHero(); };

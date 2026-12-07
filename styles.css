@@ -82,11 +82,12 @@ input:focus-visible {
    left on screen it stays there as the header. script.js sets --p, from 0 (full
    hero) to 1 (header pinned), and the name, role and language switcher move with it.
 
-   Everything moves at once, on curves (script.js): sideways travel (--pa) runs a
-   little ahead, the words shrink all the way (--ps), and vertically the three lines
-   stay a stack whose spacing shrinks with the text (--pc), closing into one row over
-   the last 15%. These curves keep every word clear of the others at every step, on
-   every size.
+   Everything moves at once on a clear ease-in-out, with the name on its own curves
+   (script.js): sideways travel (--pa) runs a little ahead, the words shrink all the
+   way (--ps), and vertically the three lines stay a stack whose spacing shrinks with
+   the text (--pc), closing into one row at the end. These curves keep every word
+   clear of the others at every step, on every size. The role fades out where it is
+   and fades back in already in its place in the header (--ro).
 
    Where the browser supports scroll-driven animations, script.js turns those curves
    into transform keyframes for each moving part, tied to the scroll below: the
@@ -100,6 +101,7 @@ input:focus-visible {
   --ra: 0;
   --rq: 0;
   --rs: 0;
+  --ro: 1;
   --header: calc(120 * var(--u));
   --hero-h: max(100svh, calc(560 * var(--u) + 10px));
   position: sticky;
@@ -107,10 +109,6 @@ input:focus-visible {
   z-index: 2;
   height: var(--hero-h);
   background: var(--background-base);
-}
-@keyframes hero-stripe {
-  from { transform: scaleY(1); }
-  to { transform: scaleY(0.4); }
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: scroll()) {
@@ -125,7 +123,10 @@ input:focus-visible {
     .hero__line--1, .filler--1 { animation-name: hero-move-1; }
     .hero__line--2, .filler--2 { animation-name: hero-move-2; }
     .hero__line--3, .filler--3 { animation-name: hero-move-3; }
-    .hero__role { animation-name: hero-move-role; }
+    .hero__role {
+      animation-name: hero-move-role;
+      animation-range: 0px var(--role-travel, var(--travel, 100vh)); /* script.js */
+    }
     .hero .lang-switch { animation-name: hero-move-lang; }
     .hero::after { animation-name: hero-stripe; }
   }
@@ -290,9 +291,9 @@ input:focus-visible {
 }
 
 /* The role moves next to the name in the header: 96 → 40, baseline from 402 to 37
-   above the stripe, and from x 72 to 580, on its own progress values (script.js):
-   --ra sideways, --rq down the hero and --rs shrinking. On screen it only ever goes
-   one way, from where it starts to the header, and shrinks evenly. */
+   above the stripe, and from x 72 to 580. It doesn't travel there: it fades out where
+   it is, and while hidden it is put in its header place (--ra, --rq and --rs go to
+   1), where it fades back in (--ro, script.js). */
 .hero__role {
   position: absolute;
   left: calc(72 * var(--u));
@@ -305,6 +306,7 @@ input:focus-visible {
   transform:
     translate(calc(508 * var(--u) * var(--ra)), calc((365 * var(--u) + 6px) * var(--rq)))
     scale(calc(1 - 0.58333 * var(--rs)));
+  opacity: var(--ro, 1);
 }
 @supports (text-box: trim-both cap alphabetic) {
   .hero__role {
