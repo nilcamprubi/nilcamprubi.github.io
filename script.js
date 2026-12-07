@@ -76,7 +76,7 @@ const hero = document.querySelector(".hero");
 if (hero) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const scrollTimeline = window.CSS && CSS.supports("animation-timeline: scroll()");
-  const PHONE_HEADER = 76; // --mh in styles.css
+  const PHONE_HEADER = 64; // --mh in styles.css
   const STRIPE_PINNED = 4; // the stripe thins from 10 to 4 as the header collapses
   const role = hero.querySelector(".hero__role");
   const lang = hero.querySelector(".lang-switch");
@@ -191,7 +191,7 @@ if (hero) {
       travel = h - (PHONE_HEADER + STRIPE_PINNED);
     } else {
       const u = Math.min(window.innerWidth, 1512) / 1512; // same as --u (100vw)
-      travel = hero.offsetHeight - (156 * u + STRIPE_PINNED);
+      travel = hero.offsetHeight - (120 * u + STRIPE_PINNED);
     }
     travel = Math.max(travel, 1);
     hero.style.setProperty("--travel", `${travel}px`);
